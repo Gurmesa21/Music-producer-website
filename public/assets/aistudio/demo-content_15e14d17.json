@@ -1,0 +1,406 @@
+{
+  "demoOnly": true,
+  "brand": {
+    "name": "ZEMA SOUND LAB",
+    "tagline": {
+      "en": "Rooted in Ethiopian rhythm. Shaped for the world.",
+      "am": "ከኢትዮጵያ ምት ሥር የተነሳ፤ ለዓለም የተቀረጸ ድምፅ።",
+      "om": "Rit hii Itoophiyaa irraa kaanee, sagalee addunyaaf qopheessina."
+    },
+    "heroHeadline": {
+      "en": "Your sound, shaped with intention.",
+      "am": "ድምፅዎን በዓላማ እንቀርጻለን።",
+      "om": "Sagalee keessan kaayyoo fi ogummaan bocna."
+    },
+    "heroBody": {
+      "en": "A creative home for recording, production, mixing and mastering in Addis Ababa.",
+      "am": "በአዲስ አበባ ለቀረጻ፣ ለሙዚቃ ፕሮዳክሽን፣ ለሚክሲንግ እና ለማስተሪንግ የተዘጋጀ የፈጠራ ቦታ።",
+      "om": "Addis Ababa keessatti bakka waraabbii, oomisha muuziqaa, makiingii fi masteringii irratti xiyyeeffatu."
+    },
+    "location": {
+      "label": "Bole area, Addis Ababa, Ethiopia (demo location — confirm exact location)",
+      "city": "Addis Ababa",
+      "country": "Ethiopia",
+      "timezone": "Africa/Addis_Ababa"
+    },
+    "contact": {
+      "email": "hello@zema.example",
+      "whatsappE164": "",
+      "note": "DEMO CONTACT — replace with client's verified email and WhatsApp number before launch."
+    },
+    "socials": {
+      "instagram": "",
+      "youtube": "",
+      "tiktok": "",
+      "spotify": "",
+      "soundcloud": ""
+    }
+  },
+  "navigation": [
+    {
+      "key": "studio",
+      "en": "Studio",
+      "am": "ስቱዲዮ",
+      "om": "Istuudiyoo"
+    },
+    {
+      "key": "services",
+      "en": "Services",
+      "am": "አገልግሎቶች",
+      "om": "Tajaajiloota"
+    },
+    {
+      "key": "work",
+      "en": "Selected Work",
+      "am": "የተመረጡ ሥራዎች",
+      "om": "Hojii Filataman"
+    },
+    {
+      "key": "artists",
+      "en": "Artists",
+      "am": "አርቲስቶች",
+      "om": "Artistoota"
+    },
+    {
+      "key": "journal",
+      "en": "Journal",
+      "am": "ጽሑፎች",
+      "om": "Barruulee"
+    },
+    {
+      "key": "contact",
+      "en": "Contact",
+      "am": "ያግኙን",
+      "om": "Nu Quunnamaa"
+    }
+  ],
+  "cta": {
+    "book": {
+      "en": "Book a Session",
+      "am": "ቀጠሮ ይያዙ",
+      "om": "Yeroo Galmaa'aa"
+    },
+    "listen": {
+      "en": "Listen to Selected Work",
+      "am": "የተመረጡ ሥራዎችን ያዳምጡ",
+      "om": "Hojii Filataman Dhaggeeffadhaa"
+    },
+    "explore": {
+      "en": "Explore Services",
+      "am": "አገልግሎቶችን ይመልከቱ",
+      "om": "Tajaajiloota Ilaalaa"
+    }
+  },
+  "services": [
+    {
+      "slug": "full-production",
+      "title": {
+        "en": "Full Song Production",
+        "am": "ሙሉ የዘፈን ፕሮዳክሽን",
+        "om": "Oomisha Guutuu Sirbaa"
+      },
+      "description": {
+        "en": "From the first idea to the final master, shape a complete track with arrangement, sound selection and production direction.",
+        "am": "ከመጀመሪያው ሀሳብ እስከ የመጨረሻ ማስተር ድረስ የዝግጅት፣ የድምፅ ምርጫ እና የፕሮዳክሽን አቅጣጫ ያካተተ ሥራ።",
+        "om": "Yaada jalqabaa irraa hanga master xumuraatti qindaa'ina, filannoo sagalee fi kallattii oomishaa wajjin sirba guutuu ijaaraa."
+      },
+      "image": "/images/studio-control-room.webp",
+      "featured": true
+    },
+    {
+      "slug": "recording",
+      "title": {
+        "en": "Vocal & Instrument Recording",
+        "am": "የድምፅና የመሣሪያ ቀረጻ",
+        "om": "Waraabbii Sagalee fi Meeshaalee"
+      },
+      "description": {
+        "en": "Focused recording sessions for lead vocals, harmonies, acoustic instruments and live performers.",
+        "am": "ለዋና ድምፅ፣ ለሃርሞኒ፣ ለአኮስቲክ መሣሪያዎች እና ለቀጥታ ተዋናዮች የተዘጋጁ የቀረጻ ክፍለ ጊዜዎች።",
+        "om": "Sagalee duraa, harmony, meeshaalee acoustic fi taphattoota kallattiif yeroo waraabbii xiyyeeffannoo qabu."
+      },
+      "image": "/images/vocalist-session.webp",
+      "featured": true
+    },
+    {
+      "slug": "beat-production",
+      "title": {
+        "en": "Beat & Instrumental Production",
+        "am": "ቢትና ኢንስትሩመንታል ፕሮዳክሽን",
+        "om": "Oomisha Beat fi Instrumental"
+      },
+      "description": {
+        "en": "Custom rhythm, bass, melody and arrangement built around the artist’s voice and creative direction.",
+        "am": "በአርቲስቱ ድምፅና የፈጠራ አቅጣጫ ላይ የተመሠረተ ብጁ ሪትም፣ ቤዝ፣ ሜሎዲ እና ዝግጅት።",
+        "om": "Sagalee fi kallattii kalaqaa artistii irratti hundaa'uun rhythm, bass, melody fi qindaa'ina addaa."
+      },
+      "image": "/images/producer-portrait.webp",
+      "featured": true
+    },
+    {
+      "slug": "mixing-mastering",
+      "title": {
+        "en": "Mixing & Mastering",
+        "am": "ሚክሲንግና ማስተሪንግ",
+        "om": "Makiingii fi Masteringii"
+      },
+      "description": {
+        "en": "Bring clarity, balance, depth and release-ready consistency to your finished production.",
+        "am": "ለተጠናቀቀ ፕሮዳክሽን ግልጽነት፣ ሚዛን፣ ጥልቀት እና ለማቅረብ የተዘጋጀ የድምፅ ቋሚነት ያመጡ።",
+        "om": "Oomisha keessaniif iftoomina, madaallii, gadi-fageenya fi qulqullina gadhiifamuuf qophaa'e kennaa."
+      },
+      "image": "/images/studio-control-room.webp",
+      "featured": true
+    },
+    {
+      "slug": "composition-arrangement",
+      "title": {
+        "en": "Composition & Arrangement",
+        "am": "ዜማና የሙዚቃ ዝግጅት",
+        "om": "Sirba Uumuu fi Qindeessuu"
+      },
+      "description": {
+        "en": "Develop melodies, harmony and instrumentation with space for contemporary and traditional sounds to meet.",
+        "am": "ዘመናዊና ባህላዊ ድምፆች እንዲገናኙ ቦታ በመስጠት ዜማ፣ ሃርሞኒ እና የመሣሪያ ዝግጅትን ማዳበር።",
+        "om": "Melody, harmony fi meeshaalee muuziqaa ammayyaa fi aadaa walitti fiduun guddisaa."
+      },
+      "image": "/images/krar-fusion-session.webp",
+      "featured": false
+    },
+    {
+      "slug": "audio-post",
+      "title": {
+        "en": "Podcast & Audio Post",
+        "am": "ፖድካስትና የድምፅ ፖስት ፕሮዳክሽን",
+        "om": "Podcast fi Audio Post"
+      },
+      "description": {
+        "en": "Voice recording, clean-up, editing and delivery for podcasts, interviews, film and branded content.",
+        "am": "ለፖድካስት፣ ቃለ መጠይቅ፣ ፊልም እና የብራንድ ይዘት የድምፅ ቀረጻ፣ ማጽዳት፣ ኤዲቲንግ እና ማቅረብ።",
+        "om": "Podcast, interview, film fi qabiyyee brandiif waraabbii sagalee, qulqulleessuu, gulaaluu fi dhiyeessuu."
+      },
+      "image": "/images/producer-portrait.webp",
+      "featured": false
+    }
+  ],
+  "projects": [
+    {
+      "slug": "addis-afterglow",
+      "title": "Addis Afterglow",
+      "artist": "Liya Nuru (fictional demo artist)",
+      "genre": "Ethio-soul / Afro-fusion",
+      "year": 2026,
+      "services": [
+        "Full production",
+        "Mixing & mastering"
+      ],
+      "credits": "Production, arrangement, recording, mix — demo credits only",
+      "description": {
+        "en": "A warm late-night blend of contemporary soul textures and Ethiopian melodic phrasing. This fictional project demonstrates the project-detail layout.",
+        "am": "የዘመናዊ ሶል ድምፆችን ከኢትዮጵያዊ የዜማ አቀራረብ ጋር የሚያጣምር ምሳሌያዊ ፕሮጀክት።",
+        "om": "Pirojektii fakkeenyaa kun sagalee soul ammayyaa fi akkaataa melody Itoophiyaa walitti makaa."
+      },
+      "cover": "/images/studio-control-room.webp",
+      "audio": "/audio/addis-afterglow-demo.mp3",
+      "demo": true
+    },
+    {
+      "slug": "blue-nile-pulse",
+      "title": "Blue Nile Pulse",
+      "artist": "Mahi & The Strings (fictional demo act)",
+      "genre": "Acoustic fusion",
+      "year": 2026,
+      "services": [
+        "Live recording",
+        "Composition & arrangement"
+      ],
+      "credits": "Arrangement, live tracking — demo credits only",
+      "description": {
+        "en": "A small ensemble concept pairing acoustic string colours with an understated modern rhythm section.",
+        "am": "የአኮስቲክ የሕብረቃላት ድምፆችን ከዘመናዊ ሪትም ጋር የሚያጣምር የቡድን ሙዚቃ ምሳሌ።",
+        "om": "Fakkeenyi garee xiqqaa kun sagalee meeshaalee acoustic fi rhythm ammayyaa walitti fida."
+      },
+      "cover": "/images/krar-fusion-session.webp",
+      "audio": "/audio/blue-nile-pulse-demo.mp3",
+      "demo": true
+    },
+    {
+      "slug": "bole-lights",
+      "title": "Bole Lights",
+      "artist": "Tena Vibe (fictional demo artist)",
+      "genre": "Afro-pop / dance",
+      "year": 2025,
+      "services": [
+        "Beat production",
+        "Mixing & mastering"
+      ],
+      "credits": "Beat production, mix — demo credits only",
+      "description": {
+        "en": "A bright, club-ready production concept built for movement, melody and a strong low end.",
+        "am": "ለዳንስ፣ ለዜማ እና ለጠንካራ ቤዝ የተዘጋጀ ደማቅ የዳንስ ፕሮዳክሽን ምሳሌ።",
+        "om": "Fakkeenyi oomisha shubbisaa kun sochii, melody fi bass cimaa irratti xiyyeeffata."
+      },
+      "cover": "/images/vocalist-session.webp",
+      "audio": "/audio/bole-lights-demo.mp3",
+      "demo": true
+    }
+  ],
+  "artists": [
+    {
+      "slug": "liya-nuru",
+      "name": "Liya Nuru",
+      "role": "Vocalist / songwriter",
+      "genres": [
+        "Ethio-soul",
+        "Afro-fusion"
+      ],
+      "portrait": "/images/vocalist-session.webp",
+      "bio": {
+        "en": "A fictional demo vocalist exploring intimate songwriting and contemporary Ethiopian soul.",
+        "am": "የቅርብ የዘፈን ጽሑፍንና ዘመናዊ ኢትዮጵያዊ ሶልን የምትመረምር ምሳሌያዊ ድምፃዊት።",
+        "om": "Fakkeenyaaf, weellistuu barreessituu sirbaa kan soul Itoophiyaa ammayyaa qorattu."
+      },
+      "demo": true
+    },
+    {
+      "slug": "mahi-strings",
+      "name": "Mahi & The Strings",
+      "role": "Acoustic ensemble",
+      "genres": [
+        "Acoustic fusion",
+        "Traditional-modern"
+      ],
+      "portrait": "/images/krar-fusion-session.webp",
+      "bio": {
+        "en": "A fictional ensemble concept connecting acoustic string instruments with modern production.",
+        "am": "አኮስቲክ የገመድ መሣሪያዎችን ከዘመናዊ ፕሮዳክሽን ጋር የሚያገናኝ ምሳሌያዊ ቡድን።",
+        "om": "Garee fakkeenyaa meeshaalee string acoustic fi oomisha ammayyaa walitti hidhu."
+      },
+      "demo": true
+    },
+    {
+      "slug": "tena-vibe",
+      "name": "Tena Vibe",
+      "role": "Producer / DJ",
+      "genres": [
+        "Afro-pop",
+        "Dance"
+      ],
+      "portrait": "/images/producer-portrait.webp",
+      "bio": {
+        "en": "A fictional producer persona focused on rhythm-led pop and club-ready arrangements.",
+        "am": "በሪትም ላይ የተመሠረተ ፖፕና ለክለብ የተዘጋጀ ዝግጅት ላይ የሚያተኩር ምሳሌያዊ ፕሮዲዩሰር።",
+        "om": "Fakkeenya oomishtuu rhythm irratti hundaa'e pop fi qindaa'ina club irratti xiyyeeffatu."
+      },
+      "demo": true
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "Demo Artist A",
+      "role": "Independent vocalist",
+      "quote": {
+        "en": "The session felt focused, collaborative and clear from the first conversation.",
+        "am": "ከመጀመሪያው ውይይት ጀምሮ ክፍለ ጊዜው ትኩረት ያለው፣ ተባባሪ እና ግልጽ ነበር።",
+        "om": "Yeroon waraabbii jalqabaa irraa kaasee xiyyeeffannoo, waliin hojjechuu fi iftoomina qaba ture."
+      },
+      "verified": false,
+      "demo": true
+    },
+    {
+      "name": "Demo Artist B",
+      "role": "Songwriter",
+      "quote": {
+        "en": "The production kept the identity of the song while making every element feel intentional.",
+        "am": "ፕሮዳክሽኑ የዘፈኑን ማንነት ጠብቆ እያንዳንዱን ክፍል በዓላማ እንዲሰማ አድርጎታል።",
+        "om": "Oomishni eenyummaa sirbaa eeguudhaan qaama hunda kaayyoo qabu taasise."
+      },
+      "verified": false,
+      "demo": true
+    }
+  ],
+  "faqs": [
+    {
+      "question": {
+        "en": "What should I bring to my first session?",
+        "am": "ለመጀመሪያ ቀጠሮዬ ምን ማምጣት አለብኝ?",
+        "om": "Yeroo jalqabaa koo maal fiduu qaba?"
+      },
+      "answer": {
+        "en": "Bring a reference track, your lyrics or arrangement notes, and any demo recordings you already have. We will confirm any additional preparation after your enquiry.",
+        "am": "የማጣቀሻ ዘፈን፣ ግጥሞችዎን ወይም የዝግጅት ማስታወሻዎችን እና ያሉዎትን ዴሞ ቀረጻዎች ይዘው ይምጡ። ተጨማሪ ዝግጅት ካስፈለገ ከጥያቄዎ በኋላ እናሳውቃለን።",
+        "om": "Faaruu fakkeenyaa, barruu sirbaa yookaan yaada qindaa'inaa, fi waraabbii demo qabdan fidaa. Qophii dabalataa yoo barbaachise erga nu quunnamtanii booda isin beeksifna."
+      }
+    },
+    {
+      "question": {
+        "en": "Can I bring my own instrumental or beat?",
+        "am": "የራሴን ኢንስትሩመንታል ወይም ቢት ማምጣት እችላለሁ?",
+        "om": "Instrumental yookaan beat mataa koo fiduu nan danda'aa?"
+      },
+      "answer": {
+        "en": "Yes. Share the file and its technical details before the session so the studio can prepare the correct setup.",
+        "am": "አዎ። ስቱዲዮው ትክክለኛውን ዝግጅት እንዲያዘጋጅ ፋይሉንና ቴክኒካዊ ዝርዝሩን ከቀጠሮው በፊት ያጋሩ።",
+        "om": "Eeyyee. Faayilaa fi ibsa teeknikaa isaa yeroo dura nuuf ergaa, akka qophii sirrii goonu."
+      }
+    },
+    {
+      "question": {
+        "en": "How do I receive a quote?",
+        "am": "የዋጋ ጥቅስ እንዴት አገኛለሁ?",
+        "om": "Tilmaama gatii akkamittan argadha?"
+      },
+      "answer": {
+        "en": "Send the project details through the enquiry form. The studio can then confirm the scope, availability and a tailored quote.",
+        "am": "የፕሮጀክቱን ዝርዝር በጥያቄ ቅጹ ይላኩ። ከዚያ ስቱዲዮው የሥራውን ወሰን፣ ተገኝነትና ተስማሚ የዋጋ ጥቅስ ያረጋግጣል።",
+        "om": "Bal'ina hojii, yeroo duwwaa fi tilmaama gatii argachuuf ibsa pirojektii keessanii karaa formii ergaa."
+      }
+    }
+  ],
+  "journal": [
+    {
+      "slug": "preparing-for-a-recording-session",
+      "title": {
+        "en": "Preparing for a focused recording session",
+        "am": "ለትኩረት ያለው የቀረጻ ክፍለ ጊዜ መዘጋጀት",
+        "om": "Yeroo waraabbii xiyyeeffannoo qabuuf qophaa'uu"
+      },
+      "excerpt": {
+        "en": "A short checklist for bringing a strong idea into the studio.",
+        "am": "ጥሩ ሀሳብን ወደ ስቱዲዮ ለማምጣት አጭር ዝርዝር።",
+        "om": "Yaada gaarii gara istuudiyootti fiduuf tarree gabaabaa."
+      },
+      "category": "Studio Notes",
+      "demo": true
+    },
+    {
+      "slug": "arranging-traditional-and-modern-sounds",
+      "title": {
+        "en": "Making space for traditional and modern sounds",
+        "am": "ለባህላዊና ዘመናዊ ድምፆች ቦታ መፍጠር",
+        "om": "Sagalee aadaa fi ammayyaaf bakka uumuu"
+      },
+      "excerpt": {
+        "en": "Thoughts on arrangement, performance and musical identity.",
+        "am": "ስለ ዝግጅት፣ አፈጻጸም እና የሙዚቃ ማንነት ሀሳቦች።",
+        "om": "Yaada waa'ee qindaa'ina, taphannaa fi eenyummaa muuziqaa."
+      },
+      "category": "Production",
+      "demo": true
+    }
+  ],
+  "seo": {
+    "home": {
+      "title": {
+        "en": "ZEMA SOUND LAB | Music Production in Addis Ababa",
+        "am": "ZEMA SOUND LAB | በአዲስ አበባ የሙዚቃ ፕሮዳክሽን",
+        "om": "ZEMA SOUND LAB | Oomisha Muuziqaa Addis Ababa"
+      },
+      "description": {
+        "en": "Recording, music production, mixing and mastering in Addis Ababa, Ethiopia. Discover selected work and enquire about your next session.",
+        "am": "በአዲስ አበባ የድምፅ ቀረጻ፣ የሙዚቃ ፕሮዳክሽን፣ ሚክሲንግ እና ማስተሪንግ።",
+        "om": "Waraabbii, oomisha muuziqaa, makiingii fi masteringii Addis Ababa, Itoophiyaa keessatti."
+      }
+    }
+  }
+}

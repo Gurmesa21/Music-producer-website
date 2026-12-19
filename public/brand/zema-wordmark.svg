@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 40" fill="none">
+  <rect x="1" y="5" width="30" height="30" rx="8" fill="#0F1117" stroke="#E89D3C" stroke-opacity="0.5" stroke-width="1.2"/>
+  <path d="M9 13H23L10 27H23" stroke="#F3F1ED" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="23" cy="13" r="1.8" fill="#E89D3C"/>
+  <text x="42" y="26" fill="#F3F1ED" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="800" font-size="16" letter-spacing="0.14em">ZEMA</text>
+  <text x="108" y="26" fill="#9FA3B2" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-weight="500" font-size="13" letter-spacing="0.18em">SOUND LAB</text>
+</svg>

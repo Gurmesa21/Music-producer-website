@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Noto Sans Ethiopic", system-ui, sans-serif;
+  --font-sans: "Manrope", "Noto Sans Ethiopic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #07080b;
+  --color-surface: #0f1117;
+  --color-surface-elevated: #151822;
+  --color-border-subtle: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+  --color-accent: #e89d3c;
+  --color-accent-hover: #f2af57;
+  --color-accent-cobalt: #2e5be8;
+  --color-ink: #f3f1ed;
+  --color-ink-muted: #9fa3b2;
+  --color-ink-subtle: #6f7485;
+}
+
+:root {
+  color-scheme: dark;
+  --studio-bg: #07080b;
+  --studio-surface: rgba(15, 17, 23, 0.72);
+  --studio-surface-solid: #0f1117;
+  --studio-border: rgba(255, 255, 255, 0.09);
+  --studio-border-hover: rgba(232, 157, 60, 0.42);
+  --studio-accent: #e89d3c;
+  --studio-accent-glow: rgba(232, 157, 60, 0.16);
+  --studio-cobalt-glow: rgba(46, 91, 232, 0.14);
+  --studio-ink: #f3f1ed;
+  --studio-ink-muted: #a4a8b6;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--studio-bg);
+  color: var(--studio-ink);
+  font-family: var(--font-sans);
+}
+
+html[lang="am"] body {
+  line-height: 1.72;
+}
+
+body {
+  background-color: var(--studio-bg);
+  color: var(--studio-ink);
+  overflow-x: hidden;
+  letter-spacing: 0.008em;
+}
+
+/* ECHO-inspired dark glass surface token */
+.glass-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(15, 17, 23, 0.78) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--studio-border);
+}
+
+.glass-panel-interactive {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(15, 17, 23, 0.74) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--studio-border);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-interactive:hover {
+  border-color: var(--studio-border-hover);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(21, 24, 34, 0.88) 100%
+  );
+}
+
+/* Subtle non-hero ambient mesh for ECHO Studio depth */
+.ambient-backdrop {
+  background-image:
+    radial-gradient(ellipse 62% 48% at 14% 12%, rgba(232, 157, 60, 0.09), transparent 70%),
+    radial-gradient(ellipse 52% 44% at 88% 36%, rgba(46, 91, 232, 0.09), transparent 72%);
+}
+
+/* Headline polish */
+.font-display {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+/* Custom accessible audio range slider */
+input[type="range"].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type="range"].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 9999px;
+  background: var(--studio-accent);
+  border: 2px solid #07080b;
+  transition: transform 140ms ease;
+}
+
+input[type="range"].studio-range:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type="range"].studio-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type="range"].studio-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--studio-accent);
+  border: 2px solid #07080b;
+}
+
+/* Accessible focus ring across all controls */
+:focus-visible {
+  outline: 2px solid var(--studio-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

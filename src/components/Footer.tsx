@@ -1,0 +1,117 @@
+import { Locale, SiteContent } from '../types/content';
+import { buildPath } from '../lib/router';
+import { getWhatsAppUrl } from '../lib/env';
+import { t } from '../data/demoContent';
+import { SocialIcons } from './SocialIcons';
+
+interface FooterProps {
+  content: SiteContent;
+  locale: Locale;
+  onNavigate: (to: string) => void;
+}
+
+export function Footer({ content, locale, onNavigate }: FooterProps) {
+  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    e.preventDefault();
+    onNavigate(path);
+  };
+
+  const whatsappUrl = getWhatsAppUrl(
+    `Hello ${content.brand.name}, I would like to enquire about a studio session.`,
+  );
+
+  return (
+    <footer className="border-t border-white/[0.08] bg-[#06070a]">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-14 sm:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          <div className="md:col-span-5 space-y-4">
+            <a
+              href={buildPath(locale, '/')}
+              onClick={(e) => handleLink(e, buildPath(locale, '/'))}
+              className="font-display text-lg font-extrabold tracking-[0.12em] text-[#f3f1ed] inline-block"
+            >
+              {content.brand.name}
+            </a>
+            <p className="max-w-sm text-sm leading-relaxed text-[#a4a8b6]">
+              {t(content.brand.tagline, locale)}
+            </p>
+            <p className="text-xs text-[#7c8192]">
+              {content.brand.location.label} · {content.brand.location.timezone}
+            </p>
+            <SocialIcons socials={content.brand.socials} />
+          </div>
+
+          <div className="md:col-span-3 space-y-3">
+            <p className="text-xs font-semibold text-[#f3f1ed]">Explore</p>
+            <ul className="space-y-2.5 text-sm text-[#a4a8b6]">
+              {content.navigation.map((item) => {
+                const href = buildPath(locale, `/${item.key}`);
+                return (
+                  <li key={item.key}>
+                    <a
+                      href={href}
+                      onClick={(e) => handleLink(e, href)}
+                      className="hover:text-[#f3f1ed] transition-colors"
+                    >
+                      {item[locale]}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div className="md:col-span-4 space-y-3">
+            <p className="text-xs font-semibold text-[#f3f1ed]">Enquiries</p>
+            <div className="space-y-2.5 text-sm text-[#a4a8b6]">
+              <p>
+                <a
+                  href={`mailto:${content.brand.contact.email}`}
+                  className="hover:text-[#e89d3c] transition-colors"
+                >
+                  {content.brand.contact.email}
+                </a>
+              </p>
+              <p>
+                {whatsappUrl ? (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-[#e89d3c] transition-colors"
+                  >
+                    WhatsApp enquiry
+                  </a>
+                ) : (
+                  <a
+                    href={buildPath(locale, '/contact#enquiry')}
+                    onClick={(e) => handleLink(e, buildPath(locale, '/contact#enquiry'))}
+                    className="hover:text-[#e89d3c] transition-colors"
+                  >
+                    {t(content.cta.book, locale)}
+                  </a>
+                )}
+              </p>
+            </div>
+            <p className="text-xs text-[#7c8192] pt-2 leading-relaxed">
+              {content.demoOnly
+                ? 'Demo showcase using placeholder studio profiles, AI-generated concept imagery and original synthetic audio previews.'
+                : 'Published content managed via Sanity CMS.'}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-12 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#7c8192]">
+          <p>© {new Date().getFullYear()} {content.brand.name}. All rights reserved.</p>
+          <a
+            href={buildPath(locale, '/privacy')}
+            onClick={(e) => handleLink(e, buildPath(locale, '/privacy'))}
+            className="hover:text-[#f3f1ed] transition-colors"
+          >
+            Privacy Policy
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}

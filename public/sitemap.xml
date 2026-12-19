@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://your-client-domain.example/</loc></url>
+  <url><loc>https://your-client-domain.example/studio</loc></url>
+  <url><loc>https://your-client-domain.example/services</loc></url>
+  <url><loc>https://your-client-domain.example/work</loc></url>
+  <url><loc>https://your-client-domain.example/work/addis-afterglow</loc></url>
+  <url><loc>https://your-client-domain.example/work/blue-nile-pulse</loc></url>
+  <url><loc>https://your-client-domain.example/work/bole-lights</loc></url>
+  <url><loc>https://your-client-domain.example/artists</loc></url>
+  <url><loc>https://your-client-domain.example/journal</loc></url>
+  <url><loc>https://your-client-domain.example/journal/preparing-for-a-recording-session</loc></url>
+  <url><loc>https://your-client-domain.example/journal/arranging-traditional-and-modern-sounds</loc></url>
+  <url><loc>https://your-client-domain.example/contact</loc></url>
+  <url><loc>https://your-client-domain.example/privacy</loc></url>
+  <url><loc>https://your-client-domain.example/am/</loc></url>
+  <url><loc>https://your-client-domain.example/am/studio</loc></url>
+  <url><loc>https://your-client-domain.example/am/services</loc></url>
+  <url><loc>https://your-client-domain.example/am/work</loc></url>
+  <url><loc>https://your-client-domain.example/am/artists</loc></url>
+  <url><loc>https://your-client-domain.example/am/journal</loc></url>
+  <url><loc>https://your-client-domain.example/am/contact</loc></url>
+  <url><loc>https://your-client-domain.example/am/privacy</loc></url>
+  <url><loc>https://your-client-domain.example/om/</loc></url>
+  <url><loc>https://your-client-domain.example/om/studio</loc></url>
+  <url><loc>https://your-client-domain.example/om/services</loc></url>
+  <url><loc>https://your-client-domain.example/om/work</loc></url>
+  <url><loc>https://your-client-domain.example/om/artists</loc></url>
+  <url><loc>https://your-client-domain.example/om/journal</loc></url>
+  <url><loc>https://your-client-domain.example/om/contact</loc></url>
+  <url><loc>https://your-client-domain.example/om/privacy</loc></url>
+</urlset>

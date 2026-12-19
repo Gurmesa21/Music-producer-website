@@ -1,0 +1,6 @@
+{
+  "name": "ZEMA SOUND LAB",
+  "description": "Music production, recording, mixing and mastering studio in Addis Ababa, Ethiopia. Multilingual showcase in English, Amharic and Afaan Oromoo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
