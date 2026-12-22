@@ -11,9 +11,15 @@ interface HomePageProps {
   content: SiteContent;
   locale: Locale;
   onNavigate: (to: string) => void;
+  onHeroCompleteChange?: (isComplete: boolean) => void;
 }
 
-export function HomePage({ content, locale, onNavigate }: HomePageProps) {
+export function HomePage({
+  content,
+  locale,
+  onNavigate,
+  onHeroCompleteChange,
+}: HomePageProps) {
   const { playTrack } = useAudio();
   const featuredServices = content.services.filter((s) => s.featured);
   const firstProject = content.projects[0];
@@ -25,11 +31,12 @@ export function HomePage({ content, locale, onNavigate }: HomePageProps) {
 
   return (
     <div className="ambient-backdrop">
-      {/* 1. Static Round 1 Hero */}
+      {/* 1. Scroll-driven 80-frame Interactive Hero */}
       <HomeHero
         content={content}
         locale={locale}
         onNavigate={onNavigate}
+        onAnimationCompleteChange={onHeroCompleteChange}
         onListenFeatured={() => {
           if (firstProject) {
             playTrack({
@@ -44,6 +51,28 @@ export function HomePage({ content, locale, onNavigate }: HomePageProps) {
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }}
       />
+
+      {/* Studio overview strip immediately after the hero */}
+      <section aria-label="Studio capabilities overview" className="border-b border-white/[0.08] bg-[#07080b]">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div>
+            <p className="text-sm font-semibold text-[#f3f1ed]">Production & Recording</p>
+            <p className="mt-1 text-xs text-[#9fa3b2]">End-to-end song direction and tracking</p>
+          </div>
+          <div>
+            <p className="text-sm font-semibold text-[#f3f1ed]">Ethio-Modern Sound</p>
+            <p className="mt-1 text-xs text-[#9fa3b2]">Contemporary craft & traditional instruments</p>
+          </div>
+          <div>
+            <p className="text-sm font-semibold text-[#f3f1ed]">Mixing & Mastering</p>
+            <p className="mt-1 text-xs text-[#9fa3b2]">Release-ready clarity and balance</p>
+          </div>
+          <div>
+            <p className="text-sm font-semibold text-[#f3f1ed]">Addis Ababa & Remote</p>
+            <p className="mt-1 text-xs text-[#9fa3b2]">Local sessions and diaspora collaboration</p>
+          </div>
+        </div>
+      </section>
 
       {/* 2. Selected Work / Playable Audio Showcase */}
       <section id="selected-work" className="py-20 lg:py-28 border-b border-white/[0.08]">

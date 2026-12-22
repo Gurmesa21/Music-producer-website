@@ -9,6 +9,7 @@ interface HeaderProps {
   locale: Locale;
   activeRoute: RouteName;
   currentBasePath: string;
+  transparent?: boolean;
   onNavigate: (to: string) => void;
 }
 
@@ -23,6 +24,7 @@ export function Header({
   locale,
   activeRoute,
   currentBasePath,
+  transparent = false,
   onNavigate,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -47,9 +49,19 @@ export function Header({
   };
 
   const navItems = content.navigation.filter((item) => item.key !== 'contact');
+  const isHome = activeRoute === 'home';
+  const showTransparent = transparent && !menuOpen;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#07080b]/82 backdrop-blur-xl">
+    <header
+      className={`${
+        isHome ? 'fixed top-0 left-0 right-0' : 'sticky top-0'
+      } z-50 transition-colors duration-300 ease-out border-b ${
+        showTransparent
+          ? 'bg-transparent border-transparent header-transparent-shadow'
+          : 'bg-[#07080b] border-white/[0.1] shadow-lg shadow-black/40'
+      }`}
+    >
       <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         {/* Zone 1: Single-line brand wordmark */}
         <a
@@ -63,7 +75,9 @@ export function Header({
         {/* Zone 2: Clean single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#a4a8b6]"
+          className={`hidden lg:flex items-center gap-7 text-sm font-medium ${
+            showTransparent ? 'text-[#e8e6e1]' : 'text-[#a4a8b6]'
+          }`}
         >
           {navItems.map((item) => {
             const href = buildPath(locale, `/${item.key}`);
@@ -98,16 +112,20 @@ export function Header({
               aria-expanded={langOpen}
               aria-haspopup="menu"
               aria-label="Select language"
-              className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/[0.1] bg-white/[0.03] px-3 text-xs font-medium text-[#d4d6de] hover:border-white/[0.22] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                showTransparent
+                  ? 'border-white/[0.28] bg-black/20 text-[#f3f1ed] hover:border-white/[0.5]'
+                  : 'border-white/[0.1] bg-white/[0.03] text-[#d4d6de] hover:border-white/[0.22] hover:text-white'
+              }`}
             >
-              <Globe className="w-3.5 h-3.5 text-[#a4a8b6]" aria-hidden="true" />
+              <Globe className="w-3.5 h-3.5 opacity-85" aria-hidden="true" />
               <span>{LOCALES.find((l) => l.code === locale)?.short}</span>
             </button>
 
             {langOpen && (
               <div
                 role="menu"
-                className="absolute right-0 mt-2 w-40 rounded-xl glass-panel p-1.5 shadow-2xl shadow-black/60"
+                className="absolute right-0 mt-2 w-40 rounded-xl bg-[#0f1117] border border-white/[0.12] p-1.5 shadow-2xl shadow-black/60"
               >
                 {LOCALES.map((loc) => {
                   const target = buildPath(loc.code, currentBasePath);
@@ -147,7 +165,11 @@ export function Header({
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-panel"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-lg border border-white/[0.1] text-[#f3f1ed] hover:bg-white/[0.06] transition-colors cursor-pointer"
+            className={`inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-lg border text-[#f3f1ed] transition-colors cursor-pointer ${
+              showTransparent
+                ? 'border-white/[0.28] bg-black/20 hover:bg-black/40'
+                : 'border-white/[0.1] hover:bg-white/[0.06]'
+            }`}
           >
             {menuOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -162,7 +184,7 @@ export function Header({
       {menuOpen && (
         <div
           id="mobile-nav-panel"
-          className="lg:hidden border-t border-white/[0.08] bg-[#07080b]/98 backdrop-blur-xl px-5 py-6"
+          className="lg:hidden border-t border-white/[0.08] bg-[#07080b] px-5 py-6"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {content.navigation.map((item) => {

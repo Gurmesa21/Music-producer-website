@@ -31,6 +31,7 @@ function readCurrentRoute(): ParsedRoute {
 export default function App() {
   const [content, setContent] = useState<SiteContent>(demoContent);
   const [routeState, setRouteState] = useState<ParsedRoute>(() => readCurrentRoute());
+  const [heroComplete, setHeroComplete] = useState<boolean>(false);
 
   // Fetch published Sanity content when Cloudflare VITE_SANITY_* env vars are configured.
   useEffect(() => {
@@ -56,6 +57,10 @@ export default function App() {
   useEffect(() => {
     updateDocumentSeo(routeState, content);
   }, [routeState, content]);
+
+  const handleHeroCompleteChange = useCallback((isComplete: boolean) => {
+    setHeroComplete(isComplete);
+  }, []);
 
   const navigate = useCallback((to: string) => {
     const [pathWithSearch, hashPart] = to.split('#');
@@ -90,7 +95,12 @@ export default function App() {
     switch (routeState.route) {
       case 'home':
         return (
-          <HomePage content={content} locale={routeState.locale} onNavigate={navigate} />
+          <HomePage
+            content={content}
+            locale={routeState.locale}
+            onNavigate={navigate}
+            onHeroCompleteChange={handleHeroCompleteChange}
+          />
         );
       case 'studio':
         return (
@@ -163,6 +173,7 @@ export default function App() {
           locale={routeState.locale}
           activeRoute={routeState.route}
           currentBasePath={routeState.basePath}
+          transparent={routeState.route === 'home' && !heroComplete}
           onNavigate={navigate}
         />
 

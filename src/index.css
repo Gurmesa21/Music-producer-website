@@ -47,7 +47,7 @@ html[lang="am"] body {
 body {
   background-color: var(--studio-bg);
   color: var(--studio-ink);
-  overflow-x: hidden;
+  overflow-x: clip;
   letter-spacing: 0.008em;
 }
 
@@ -141,6 +141,32 @@ input[type="range"].studio-range::-moz-range-thumb {
   border-radius: 9999px;
   background: var(--studio-accent);
   border: 2px solid #07080b;
+}
+
+/* Animated vertical scroll guide bar inside hero */
+@keyframes scrollBarTravel {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(220%);
+    opacity: 0;
+  }
+}
+
+.scroll-guide-runner {
+  animation: scrollBarTravel 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.header-transparent-shadow {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.65);
 }
 
 /* Accessible focus ring across all controls */
