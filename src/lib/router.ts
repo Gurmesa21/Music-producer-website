@@ -3,6 +3,7 @@ import { Locale } from '../types/content';
 export type RouteName =
   | 'home'
   | 'studio'
+  | 'cms-studio'
   | 'services'
   | 'work'
   | 'work-detail'
@@ -25,8 +26,10 @@ export interface ParsedRoute {
 export function buildPath(locale: Locale, basePath: string, query?: string): string {
   const normalized = basePath.startsWith('/') ? basePath : `/${basePath}`;
   const cleanBase = normalized === '/' ? '/' : normalized.replace(/\/+$/, '');
+  // Public "Studio" page lives at /about so /studio is reserved exclusively for Sanity CMS.
+  const mappedBase = cleanBase === '/studio' ? '/about' : cleanBase;
   const prefix = locale === 'en' ? '' : `/${locale}`;
-  const full = prefix ? (cleanBase === '/' ? `${prefix}/` : `${prefix}${cleanBase}`) : cleanBase;
+  const full = prefix ? (mappedBase === '/' ? `${prefix}/` : `${prefix}${mappedBase}`) : mappedBase;
   return query ? `${full}${query.startsWith('?') ? query : `?${query}`}` : full;
 }
 
@@ -36,6 +39,12 @@ export function parsePathname(
   hash = '',
 ): ParsedRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
+
+  // Embedded Sanity Studio CMS owns /studio and all /studio/* sub-routes (desk, structure, etc.).
+  if (clean === '/studio' || clean.startsWith('/studio/')) {
+    return { locale: 'en', route: 'cms-studio', basePath: clean, search, hash };
+  }
+
   let locale: Locale = 'en';
   let rest = clean;
 
@@ -50,7 +59,9 @@ export function parsePathname(
   if (rest === '/' || rest === '') {
     return { locale, route: 'home', basePath: '/', search, hash };
   }
-  if (rest === '/studio') return { locale, route: 'studio', basePath: '/studio', search, hash };
+  if (rest === '/about' || rest === '/studio') {
+    return { locale, route: 'studio', basePath: '/about', search, hash };
+  }
   if (rest === '/services') {
     return { locale, route: 'services', basePath: '/services', search, hash };
   }

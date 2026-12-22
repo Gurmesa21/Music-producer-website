@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AudioProvider } from './context/AudioContext';
 import { demoContent } from './data/demoContent';
 import { loadSiteContent } from './lib/sanity';
@@ -19,6 +19,8 @@ import { JournalDetailPage } from './pages/JournalDetailPage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+
+const SanityStudioPage = lazy(() => import('./pages/SanityStudioPage'));
 
 function readCurrentRoute(): ParsedRoute {
   return parsePathname(
@@ -157,6 +159,20 @@ export default function App() {
         return <NotFoundPage locale={routeState.locale} onNavigate={navigate} />;
     }
   };
+
+  if (routeState.route === 'cms-studio') {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-[#07080b] text-[#f3f1ed] flex items-center justify-center text-sm text-[#a4a8b6]">
+            Loading Sanity Studio...
+          </div>
+        }
+      >
+        <SanityStudioPage onNavigate={navigate} />
+      </Suspense>
+    );
+  }
 
   return (
     <AudioProvider>

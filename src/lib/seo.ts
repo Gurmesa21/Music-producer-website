@@ -23,7 +23,10 @@ export function updateDocumentSeo(parsed: ParsedRoute, content: SiteContent) {
   let title = t(content.seo.home.title, locale);
   let description = t(content.seo.home.description, locale);
 
-  if (route === 'studio') {
+  if (route === 'cms-studio') {
+    title = `CMS Studio | ${brandName}`;
+    description = `Sanity CMS workspace for ${brandName}.`;
+  } else if (route === 'studio') {
     title = `Studio | ${brandName}`;
     description = 'Explore our recording environment, creative approach and Addis Ababa studio philosophy.';
   } else if (route === 'services') {
@@ -61,6 +64,17 @@ export function updateDocumentSeo(parsed: ParsedRoute, content: SiteContent) {
   }
 
   document.title = title;
+
+  upsertMeta(
+    'meta[name="robots"]',
+    'content',
+    route === 'cms-studio' ? 'noindex, nofollow' : 'index, follow',
+    () => {
+      const m = document.createElement('meta');
+      m.setAttribute('name', 'robots');
+      return m;
+    },
+  );
 
   const baseUrl = getCanonicalBaseUrl();
   const canonicalUrl = `${baseUrl}${buildPath(locale, basePath)}`;

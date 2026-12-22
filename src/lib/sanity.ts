@@ -59,6 +59,18 @@ interface SanityRawPayload {
     verified?: boolean;
     demo?: boolean;
   }>;
+  journal?: Array<{
+    slug?: string;
+    title?: { en?: string; am?: string; om?: string };
+    excerpt?: { en?: string; am?: string; om?: string };
+    body?: Array<{ en?: string; am?: string; om?: string }>;
+    category?: string;
+    author?: string;
+    date?: string;
+    readMinutes?: number;
+    coverUrl?: string;
+    demo?: boolean;
+  }>;
 }
 
 const GROQ_QUERY = `{
@@ -69,7 +81,7 @@ const GROQ_QUERY = `{
     "slug": slug.current, title, description, featured, "imageUrl": image.asset->url
   },
   "projects": *[_type == "project"] | order(year desc) {
-    "slug": slug.current, title, artist, genre, year, services, credits, description,
+    "slug": slug.current, title, artist, genre, year, services, credits, description, brief,
     "coverUrl": cover.asset->url, "audioUrl": audioPreview.asset->url, demo
   },
   "artists": *[_type == "artist"] | order(name asc) {
@@ -80,6 +92,10 @@ const GROQ_QUERY = `{
   },
   "testimonials": *[_type == "testimonial" && verified == true] {
     _id, name, role, quote, verified, demo
+  },
+  "journal": *[_type == "journalPost"] | order(date desc) {
+    "slug": slug.current, title, excerpt, body, category, author, date, readMinutes,
+    "coverUrl": cover.asset->url, demo
   }
 }`;
 
@@ -220,6 +236,29 @@ export async function loadSiteContent(): Promise<SiteContent> {
               demo: false,
             }))
           : demoContent.testimonials,
+      journal:
+        result.journal && result.journal.length > 0
+          ? result.journal.map((post, idx) => {
+              const fb = demoContent.journal[idx] || demoContent.journal[0];
+              return {
+                slug: post.slug || fb.slug,
+                title: mergeLocalized(post.title, fb.title),
+                excerpt: mergeLocalized(post.excerpt, fb.excerpt),
+                body:
+                  post.body && post.body.length > 0
+                    ? post.body.map((para, pIdx) =>
+                        mergeLocalized(para, fb.body[pIdx] || fb.body[0]),
+                      )
+                    : fb.body,
+                category: post.category || fb.category,
+                author: post.author || fb.author,
+                date: post.date || fb.date,
+                readMinutes: post.readMinutes || fb.readMinutes,
+                cover: post.coverUrl || fb.cover,
+                demo: Boolean(post.demo),
+              };
+            })
+          : demoContent.journal,
     };
   } catch {
     return demoContent;

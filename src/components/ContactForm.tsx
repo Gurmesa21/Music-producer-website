@@ -94,7 +94,7 @@ export function ContactForm({
     content.services[0]?.slug ||
     'full-production';
 
-  const [form, setForm] = useState<FormState>({
+  const getInitialForm = (): FormState => ({
     name: '',
     email: '',
     phone: '',
@@ -107,10 +107,24 @@ export function ContactForm({
     consent: false,
     botcheck: '',
   });
+
+  const [form, setForm] = useState<FormState>(getInitialForm);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error' | 'unconfigured'>('idle');
+  const [submittedInfo, setSubmittedInfo] = useState<{ name: string; email: string } | null>(null);
   const [serverError, setServerError] = useState('');
   const [copied, setCopied] = useState(false);
+
+  const updateField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
+    setForm((f) => ({ ...f, [key]: value }));
+    if (status === 'success') {
+      setStatus('idle');
+      setSubmittedInfo(null);
+    }
+    if (errors[key]) {
+      setErrors((prev) => ({ ...prev, [key]: undefined }));
+    }
+  };
 
   const selectedServiceTitle =
     t(
@@ -230,8 +244,14 @@ export function ContactForm({
         return;
       }
 
-      setStatus('success');
+      setSubmittedInfo({
+        name: form.name.trim(),
+        email: form.email.trim(),
+      });
+      setForm(getInitialForm());
       setErrors({});
+      setServerError('');
+      setStatus('success');
     } catch {
       setStatus('error');
       setServerError('Network error while sending enquiry. Your details are preserved below.');
@@ -270,7 +290,7 @@ export function ContactForm({
             type="text"
             autoComplete="name"
             value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+            onChange={(e) => updateField('name', e.target.value)}
             className={inputClass}
             aria-invalid={Boolean(errors.name)}
             placeholder="Dawit Bekele"
@@ -291,7 +311,7 @@ export function ContactForm({
             type="email"
             autoComplete="email"
             value={form.email}
-            onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+            onChange={(e) => updateField('email', e.target.value)}
             className={inputClass}
             aria-invalid={Boolean(errors.email)}
             placeholder="artist@example.com"
@@ -313,7 +333,7 @@ export function ContactForm({
             id="enquiry-project"
             type="text"
             value={form.projectName}
-            onChange={(e) => setForm((f) => ({ ...f, projectName: e.target.value }))}
+            onChange={(e) => updateField('projectName', e.target.value)}
             className={inputClass}
             aria-invalid={Boolean(errors.projectName)}
             placeholder="Single / EP / Artist Name"
@@ -334,7 +354,7 @@ export function ContactForm({
             type="tel"
             autoComplete="tel"
             value={form.phone}
-            onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
+            onChange={(e) => updateField('phone', e.target.value)}
             className={inputClass}
             placeholder="+251 ..."
           />
@@ -349,7 +369,7 @@ export function ContactForm({
           <select
             id="enquiry-service"
             value={form.service}
-            onChange={(e) => setForm((f) => ({ ...f, service: e.target.value }))}
+            onChange={(e) => updateField('service', e.target.value)}
             className={inputClass}
           >
             {content.services.map((service) => (
@@ -368,7 +388,7 @@ export function ContactForm({
             id="enquiry-genre"
             type="text"
             value={form.genre}
-            onChange={(e) => setForm((f) => ({ ...f, genre: e.target.value }))}
+            onChange={(e) => updateField('genre', e.target.value)}
             className={inputClass}
             placeholder="Ethio-soul, Afro-pop, gospel, podcast..."
           />
@@ -384,7 +404,7 @@ export function ContactForm({
             id="enquiry-date"
             type="text"
             value={form.preferredDate}
-            onChange={(e) => setForm((f) => ({ ...f, preferredDate: e.target.value }))}
+            onChange={(e) => updateField('preferredDate', e.target.value)}
             className={inputClass}
             placeholder="e.g. Next month, weekday afternoons"
           />
@@ -398,7 +418,7 @@ export function ContactForm({
             id="enquiry-budget"
             type="text"
             value={form.budget}
-            onChange={(e) => setForm((f) => ({ ...f, budget: e.target.value }))}
+            onChange={(e) => updateField('budget', e.target.value)}
             className={inputClass}
             placeholder="ETB or USD range"
           />
@@ -413,7 +433,7 @@ export function ContactForm({
           id="enquiry-message"
           rows={5}
           value={form.message}
-          onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+          onChange={(e) => updateField('message', e.target.value)}
           aria-invalid={Boolean(errors.message)}
           placeholder="Share reference tracks, timeline, number of songs or instruments needed..."
           className="w-full rounded-lg border border-white/[0.12] bg-[#0b0d12] px-3.5 py-3 text-sm text-[#f3f1ed] placeholder:text-[#6f7485] focus:border-[#e89d3c] focus:outline-none transition-colors resize-y"
@@ -430,7 +450,7 @@ export function ContactForm({
           <input
             type="checkbox"
             checked={form.consent}
-            onChange={(e) => setForm((f) => ({ ...f, consent: e.target.checked }))}
+            onChange={(e) => updateField('consent', e.target.checked)}
             className="mt-0.5 h-4 w-4 rounded border-white/20 bg-[#0b0d12] accent-[#e89d3c]"
           />
           <span>
@@ -500,8 +520,8 @@ export function ContactForm({
             <div>
               <p className="font-medium">Session enquiry sent</p>
               <p className="mt-1 text-xs text-[#d4d6de]">
-                Thank you, {form.name}. Your enquiry has been delivered and the studio will respond
-                to {form.email}.
+                Thank you{submittedInfo?.name ? `, ${submittedInfo.name}` : ''}. Your enquiry has
+                been delivered{submittedInfo?.email ? ` and the studio will respond to ${submittedInfo.email}` : ''}. The form has been cleared for a new request.
               </p>
             </div>
           </div>

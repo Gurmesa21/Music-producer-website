@@ -21,9 +21,19 @@ Optional public settings:
 - **Build command**: `npm run build`
 - **Build output directory**: `dist`
 
-Deep links such as `/studio`, `/services`, `/work/addis-afterglow`, `/am/`, and `/om/` are supported automatically via `wrangler.jsonc` (`"not_found_handling": "single-page-application"`), which works cleanly on Cloudflare Workers Static Assets without needing a `_redirects` file.
+Deep links such as `/about`, `/services`, `/work/addis-afterglow`, `/am/`, `/om/`, and the Sanity CMS workspace at `/studio` are supported automatically via `wrangler.jsonc` (`"not_found_handling": "single-page-application"`), which works cleanly on Cloudflare Workers Static Assets without needing a `_redirects` file.
 
-## 3. Security Notes
+## 3. Sanity CMS Studio Setup (`/studio`)
+Sanity Studio is embedded directly at:
+`https://music-producer-website.gurmesateklemariam.workers.dev/studio`
+
+1. Open your Sanity dashboard (`https://www.sanity.io/manage`) → select your project → **API → CORS origins**.
+2. Add origin: `https://music-producer-website.gurmesateklemariam.workers.dev`
+3. Check **Allow credentials** and save (required for Studio login).
+4. Ensure `VITE_SANITY_PROJECT_ID` and `VITE_SANITY_DATASET` are set in Cloudflare Worker build variables, then redeploy.
+5. The public "About the Studio" page is served at `/about` (linked from the "Studio" nav item) so `/studio` is dedicated exclusively to Sanity CMS.
+
+## 4. Security Notes
 - Never commit `.env` files or write tokens to Git.
 - Never expose a Sanity write token with a `VITE_` prefix; only public read-only dataset queries are made from the browser.
 - When `VITE_SANITY_PROJECT_ID` / `VITE_SANITY_DATASET` are not yet set, the app seamlessly displays the bundled demo dataset without crashing.
