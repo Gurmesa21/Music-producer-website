@@ -21,7 +21,7 @@ Optional public settings:
 - **Build command**: `npm run build`
 - **Build output directory**: `dist`
 
-Deep links such as `/studio`, `/services`, `/work/addis-afterglow`, `/am/`, and `/om/` are supported automatically via `public/_redirects` (`/* /index.html 200`).
+Deep links such as `/studio`, `/services`, `/work/addis-afterglow`, `/am/`, and `/om/` are supported automatically via `wrangler.jsonc` (`"not_found_handling": "single-page-application"`), which works cleanly on Cloudflare Workers Static Assets without needing a `_redirects` file.
 
 ## 3. Security Notes
 - Never commit `.env` files or write tokens to Git.
