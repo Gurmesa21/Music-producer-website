@@ -23,7 +23,7 @@ export function FloatingAudioDock({ locale }: FloatingAudioDockProps) {
 
   return (
     <div
-      className="fixed bottom-4 left-4 right-4 z-40 mx-auto max-w-2xl glass-panel rounded-2xl px-4 py-2.5 shadow-2xl shadow-black/50"
+      className="fixed bottom-4 left-4 right-4 z-40 mx-auto max-w-2xl rounded-2xl border border-white/[0.14] bg-[#0b0d14]/95 backdrop-blur-xl px-4 py-2.5 shadow-2xl shadow-black/70"
       role="region"
       aria-label={`${ui.nowPlaying}: ${currentTrack.title}`}
     >

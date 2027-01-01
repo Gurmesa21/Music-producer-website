@@ -1,7 +1,7 @@
 import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
-import { getGmailComposeUrl, getWhatsAppUrl } from '../lib/env';
+import { getWhatsAppUrl } from '../lib/env';
 import { t } from '../data/demoContent';
 import { getLocationLabel, getUiCopy } from '../data/uiCopy';
 import { SocialIcons } from './SocialIcons';
@@ -22,10 +22,6 @@ export function Footer({ content, locale, onNavigate }: FooterProps) {
   const phoneDigits = content.brand.contact.whatsappE164 || '251968721333';
   const whatsappUrl = getWhatsAppUrl(
     `Hello ${content.brand.name}, I would like to enquire about a studio session.`,
-  );
-  const gmailUrl = getGmailComposeUrl(
-    content.brand.contact.email,
-    `Studio Enquiry — ${content.brand.name}`,
   );
   const enquiryPath = buildPath(locale, '/contact#enquiry');
 
@@ -108,9 +104,7 @@ export function Footer({ content, locale, onNavigate }: FooterProps) {
             <ul className="space-y-3 text-sm">
               <li>
                 <a
-                  href={gmailUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`mailto:${content.brand.contact.email}`}
                   className="group inline-flex items-center gap-3 text-[#c7cad4] hover:text-[#f3f1ed] transition-colors"
                 >
                   <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.1] bg-white/[0.03] text-[#e89d3c] group-hover:border-[#e89d3c]/50 group-hover:bg-[#e89d3c]/10 transition-colors">

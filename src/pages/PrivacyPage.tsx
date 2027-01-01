@@ -33,7 +33,6 @@ export function PrivacyPage({ content, locale, onNavigate }: PrivacyPageProps) {
           <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#f3f1ed]">
             {ui.title}
           </h1>
-          <p className="mt-3 text-xs text-[#9fa3b2]">{ui.draftNote}</p>
         </header>
 
         <div className="glass-panel rounded-2xl p-6 sm:p-8 space-y-6 text-sm leading-relaxed text-[#c7cad4]">
