@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Clock, Maximize2, X } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
 import { ASSETS, t } from '../data/demoContent';
-import { getUiCopy } from '../data/uiCopy';
+import { getLocationLabel, getUiCopy } from '../data/uiCopy';
 import { MediaImage } from '../components/MediaImage';
 
 interface StudioPageProps {
@@ -69,35 +69,44 @@ export function StudioPage({ content, locale, onNavigate }: StudioPageProps) {
 
         {/* Studio Overview Split */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          <div className="lg:col-span-7 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0d12] aspect-[16/10] lg:aspect-auto lg:min-h-[380px]">
+          <div className="relative lg:col-span-7 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0d12] aspect-[16/10] lg:aspect-auto lg:min-h-[400px]">
             <MediaImage
               src={ASSETS.controlRoom}
               alt={ui.controlRoomAlt}
+              width={1280}
+              height={960}
               loading="eager"
               fetchPriority="high"
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
             />
           </div>
-          <div className="lg:col-span-5 glass-panel rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-8">
-            <div>
-              <h2 className="font-display text-2xl sm:text-[1.75rem] font-bold leading-tight text-[#f3f1ed] [text-wrap:balance]">
-                {ui.cardTitle}
-              </h2>
-              <p className="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#a4a8b6]">
-                {ui.cardBody}
-              </p>
-            </div>
-            <div className="pt-5 border-t border-white/[0.08] flex flex-col gap-4">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm">
-                <span className="text-[#9fa3b2]">{ui.workingHours}</span>
-                <span className="font-medium text-[#f3f1ed]">
+
+          <div className="lg:col-span-5 glass-panel rounded-2xl p-7 sm:p-9 flex flex-col justify-center">
+            <p className="text-xs font-medium tracking-[0.04em] text-[#e89d3c]">
+              {getLocationLabel(locale, content.brand.location.label)}
+            </p>
+            <h2 className="mt-3 font-display text-2xl sm:text-[1.85rem] font-bold leading-[1.18] tracking-[-0.02em] text-[#f3f1ed] [text-wrap:balance]">
+              {ui.cardTitle}
+            </h2>
+            <p className="mt-4 text-sm sm:text-[15px] leading-[1.7] text-[#b4b8c5]">
+              {ui.cardBody}
+            </p>
+
+            <div className="mt-6 pt-5 border-t border-white/[0.08] flex items-start gap-3">
+              <Clock className="w-4 h-4 text-[#e89d3c] shrink-0 mt-0.5" aria-hidden="true" />
+              <div className="space-y-0.5">
+                <p className="text-xs text-[#8f94a6]">{ui.workingHours}</p>
+                <p className="text-sm font-medium text-[#f3f1ed]">
                   {t(content.brand.contact.hours, locale)}
-                </span>
+                </p>
               </div>
+            </div>
+
+            <div className="mt-7">
               <a
                 href={buildPath(locale, '/contact')}
                 onClick={(e) => handleLink(e, buildPath(locale, '/contact'))}
-                className="inline-flex h-11 w-fit items-center gap-2 rounded-lg bg-[#e89d3c] px-5 text-sm font-semibold text-[#07080b] hover:bg-[#f2af57] transition-colors"
+                className="inline-flex h-11 w-fit items-center gap-2 rounded-lg bg-[#e89d3c] px-5 text-sm font-semibold text-[#07080b] hover:bg-[#f2af57] transition-colors whitespace-nowrap"
               >
                 <span>{ui.planSession}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -199,32 +208,61 @@ export function StudioPage({ content, locale, onNavigate }: StudioPageProps) {
         </section>
 
         {/* Producer Profile */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-12 border-t border-white/[0.08]">
-          <div className="lg:col-span-5 max-w-md lg:max-w-none mx-auto lg:mx-0 w-full overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0d1017] aspect-[3/4]">
+        <section className="glass-panel rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="relative lg:col-span-5 bg-[#0b0d12] aspect-[3/4] lg:aspect-auto lg:min-h-[480px] overflow-hidden">
             <MediaImage
               src={ASSETS.producerPortrait}
               alt={ui.producerName}
               width={960}
               height={1280}
-              className="w-full h-full object-cover object-top"
+              className="w-full h-full object-cover object-top lg:absolute lg:inset-0"
             />
           </div>
-          <div className="lg:col-span-7 space-y-5">
-            <p className="text-xs font-medium text-[#e89d3c]">{ui.ownerEyebrow}</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-[#f3f1ed]">
+
+          <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-center text-left">
+            <p className="text-xs font-medium tracking-[0.05em] text-[#e89d3c]">
+              {ui.ownerEyebrow}
+            </p>
+            <h2 className="mt-2.5 font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] leading-[1.12] text-[#f3f1ed]">
               {ui.producerName}
             </h2>
-            <p className="text-sm font-medium text-[#d4d6de]">{ui.producerRoles}</p>
-            <p className="text-base leading-relaxed text-[#a4a8b6] max-w-[62ch]">
+            <p className="mt-2.5 text-sm font-medium text-[#d4d6de] leading-relaxed">
+              {ui.producerRoles}
+            </p>
+
+            <p className="mt-5 text-[15px] sm:text-base leading-[1.7] text-[#a9adbb] max-w-[58ch]">
               {ui.producerBio}
             </p>
-            <div className="pt-3">
+
+            <dl className="mt-7 pt-6 border-t border-white/[0.08] space-y-3 text-sm">
+              {ui.producerHighlights.map((item) => (
+                <div
+                  key={item.label}
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-0.5 sm:gap-4 items-baseline"
+                >
+                  <dt className="sm:col-span-3 text-xs font-medium text-[#8b90a2]">
+                    {item.label}
+                  </dt>
+                  <dd className="sm:col-span-9 text-[#e4e6ed] leading-relaxed">{item.value}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href={buildPath(locale, '/contact')}
                 onClick={(e) => handleLink(e, buildPath(locale, '/contact'))}
-                className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#e89d3c] px-6 text-sm font-semibold text-[#07080b] hover:bg-[#f2af57] transition-colors"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#e89d3c] px-5 text-sm font-semibold text-[#07080b] hover:bg-[#f2af57] transition-colors whitespace-nowrap"
               >
                 <span>{t(content.cta.book, locale)}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+              <a
+                href={buildPath(locale, '/work')}
+                onClick={(e) => handleLink(e, buildPath(locale, '/work'))}
+                className="inline-flex h-11 items-center gap-1.5 px-2 text-sm font-medium text-[#c7cad4] hover:text-[#e89d3c] transition-colors whitespace-nowrap"
+              >
+                <span>{ui.producerViewWork}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>

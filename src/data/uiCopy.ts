@@ -38,6 +38,7 @@ const TAG_TRANSLATIONS: Record<string, { am: string; om: string }> = {
   // Journal categories
   'Studio Notes': { am: 'የስቱዲዮ ማስታወሻ', om: 'Yaadannoo Istuudiyoo' },
   Production: { am: 'ፕሮዳክሽን', om: 'Oomisha' },
+  Mastering: { am: 'ማስተሪንግ', om: 'Masteringii' },
   // Testimonial roles
   'Afrobeat Artist': { am: 'የAfrobeat አርቲስት', om: 'Artistii Afrobeat' },
   'Recording Artist': { am: 'ድምፃዊ / አርቲስት', om: 'Artistii Waraabbii' },
@@ -196,6 +197,12 @@ export const UI_COPY = {
       producerRoles: 'Music Arranger · Mixing & Mastering Engineer · Songwriter',
       producerBio:
         'I am Samuel Melaku — music arranger, mixing and mastering engineer, and songwriter at Novel Music Studio. Every project begins with vocal guidance and honest musical direction, combining traditional Ethiopian character with modern production clarity.',
+      producerHighlights: [
+        { label: 'Focus', value: 'Traditional fusion, Afrobeat, pop, covers & film score' },
+        { label: 'Approach', value: 'Free pre-session vocal & melody warm-up guidance' },
+        { label: 'Delivery', value: 'Clear completion schedule & remote collaboration' },
+      ],
+      producerViewWork: 'Explore Selected Work',
     },
     services: {
       eyebrow: 'Services',
@@ -493,6 +500,12 @@ export const UI_COPY = {
       producerRoles: 'ሙዚቃ አቀናባሪ · Mixing & Mastering Engineer · የዜማ ደራሲ',
       producerBio:
         'ሳሙኤል መላኩ እባላለሁ — የሙዚቃ አቀናባሪ፣ Mixing እና Mastering Engineer እንዲሁም የዜማ ደራሲ። እያንዳንዱን ፕሮጀክት ከነፃ የድምፅ መመሪያ እና ባህላዊ ውበትን ከዘመናዊ ጥራት ጋር በማዋሃድ እንሰራለን።',
+      producerHighlights: [
+        { label: 'ትኩረት', value: 'ባህላዊና ዘመናዊ ሙዚቃ፣ Afrobeat፣ ካቨር እና የፊልም ሳውንድ ኮር' },
+        { label: 'አሠራር', value: 'ከቀረጻ በፊት ነፃ የድምፅ እና የዜማ ልምምድ' },
+        { label: 'ርክክብ', value: 'ግልጽ የጊዜ ሰሌዳ እና የርቀት ትብብር' },
+      ],
+      producerViewWork: 'የተመረጡ ሥራዎችን ይመልከቱ',
     },
     services: {
       eyebrow: 'አገልግሎቶች',
@@ -790,6 +803,12 @@ export const UI_COPY = {
       producerRoles: 'Qindeessaa Muuziqaa · Injiinara Makiingii & Masteringii · Barreessaa Yeedaloo',
       producerBio:
         'Maqaan koo Saamu’eel Malaakuudha — qindeessaa muuziqaa, injiinara makiingii fi masteringii, fi barreessaa yeedaloo. Pirojektii hunda qajeelfama sagalee fi miidhagina aadaa qulqullina ammayyaa wajjin walitti fiduun hojjenna.',
+      producerHighlights: [
+        { label: 'Xiyyeeffannoo', value: 'Muuziqaa aadaa fi ammayyaa, Afrobeat, cover fi sagalee fiilmii' },
+        { label: 'Adeemsa', value: 'Shaakala sagalee fi yeedaloo waraabbii duraa bilisaan' },
+        { label: 'Dhiyeessii', value: 'Guyyaa xumuraa ifa fi hirmaannaa fageenyaa' },
+      ],
+      producerViewWork: 'Hojii Filataman Ilaalaa',
     },
     services: {
       eyebrow: 'Tajaajiloota',

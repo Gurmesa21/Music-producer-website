@@ -106,7 +106,10 @@ export function ContactPage({
               )}
             </div>
 
-            <SocialIcons socials={content.brand.socials} ariaLabel={copy.footer.socialProfiles} />
+            <div className="pt-5 border-t border-white/[0.08]">
+              <p className="text-xs font-medium text-[#7c8192] mb-3">{copy.footer.followUs}</p>
+              <SocialIcons socials={content.brand.socials} ariaLabel={copy.footer.socialProfiles} />
+            </div>
           </div>
 
           <div className="lg:col-span-7">

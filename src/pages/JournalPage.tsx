@@ -92,7 +92,7 @@ export function JournalPage({ content, locale, onNavigate }: JournalPageProps) {
             <p className="mt-2 text-sm text-[#a4a8b6]">{ui.emptyBody}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((post) => (
               <article
                 key={post.slug}
@@ -106,6 +106,8 @@ export function JournalPage({ content, locale, onNavigate }: JournalPageProps) {
                   <MediaImage
                     src={post.cover}
                     alt={t(post.title, locale)}
+                    width={1200}
+                    height={670}
                     className="w-full h-full object-cover"
                   />
                 </a>
