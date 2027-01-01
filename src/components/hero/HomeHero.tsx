@@ -330,7 +330,7 @@ export function HomeHero({
         {/* Instant first-frame fallback before canvas finishes decoding */}
         <img
           src={firstFrameSrc}
-          alt="Close-up of Zema Sound Lab mixing console"
+          alt="Close-up of Novel Music Studio mixing console"
           decoding="async"
           fetchPriority="high"
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${

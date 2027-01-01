@@ -63,13 +63,19 @@ export function Header({
       }`}
     >
       <div className="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
-        {/* Zone 1: Single-line brand wordmark */}
+        {/* Zone 1: Single-line brand wordmark with official studio logo */}
         <a
           href={buildPath(locale, '/')}
           onClick={(e) => handleLink(e, buildPath(locale, '/'))}
-          className="font-display text-base font-extrabold tracking-[0.12em] text-[#f3f1ed] whitespace-nowrap shrink-0 hover:text-[#e89d3c] transition-colors"
+          className="inline-flex items-center gap-2.5 font-display text-sm sm:text-base font-extrabold tracking-[0.08em] text-[#f3f1ed] whitespace-nowrap shrink-0 hover:text-[#e89d3c] transition-colors"
         >
-          {content.brand.name}
+          <img
+            src="/assets/novel/novel-logo.webp"
+            alt=""
+            className="h-8 w-8 rounded-lg object-cover border border-white/[0.12] shrink-0"
+            aria-hidden="true"
+          />
+          <span>{content.brand.name}</span>
         </a>
 
         {/* Zone 2: Clean single-line navigation links */}

@@ -21,8 +21,11 @@ export interface StudioBrand {
     email: string;
     whatsappE164: string;
     note: string;
+    hours: LocalizedText;
   };
   socials: {
+    facebook: string;
+    telegram: string;
     instagram: string;
     youtube: string;
     tiktok: string;

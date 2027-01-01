@@ -37,13 +37,13 @@ export function ArtistsPage({ content, locale, onNavigate }: ArtistsPageProps) {
     <div className="ambient-backdrop py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-12">
         <header className="max-w-3xl">
-          <p className="text-xs font-medium text-[#e89d3c] mb-3">Artist Roster (Demo)</p>
+          <p className="text-xs font-medium text-[#e89d3c] mb-3">Featured Artists</p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#f3f1ed]">
             Collaborators across styles
           </h1>
           <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#a4a8b6]">
-            Fictional sample artist profiles demonstrating how vocalists, ensembles and producers
-            connect with their studio releases.
+            Artists and vocalists partnering with Novel Music Studio across Afrobeat, Afaan Oromoo
+            and contemporary Ethiopian music.
           </p>
         </header>
 

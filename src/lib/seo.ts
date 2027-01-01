@@ -28,13 +28,13 @@ export function updateDocumentSeo(parsed: ParsedRoute, content: SiteContent) {
     description = `Sanity CMS workspace for ${brandName}.`;
   } else if (route === 'studio') {
     title = `Studio | ${brandName}`;
-    description = 'Explore our recording environment, creative approach and Addis Ababa studio philosophy.';
+    description = 'Explore Novel Music Studio in Adama, 01 Gendahara and meet producer Samuel Melaku.';
   } else if (route === 'services') {
     title = `Services | ${brandName}`;
-    description = 'Full song production, vocal & instrument recording, beat production, mixing, mastering and audio post.';
+    description = 'Traditional & modern production, vocal coaching, mixing, mastering, covers, remixes, mashups, nesheed, podcasts and film scoring.';
   } else if (route === 'work') {
     title = `Selected Work | ${brandName}`;
-    description = 'Listen to selected demo productions across Ethio-soul, acoustic fusion and Afro-pop.';
+    description = 'Listen to 30-second studio previews produced at Novel Music Studio in Adama.';
   } else if (route === 'work-detail' && slug) {
     const project = content.projects.find((p) => p.slug === slug);
     if (project) {
@@ -43,10 +43,10 @@ export function updateDocumentSeo(parsed: ParsedRoute, content: SiteContent) {
     }
   } else if (route === 'artists') {
     title = `Artists | ${brandName}`;
-    description = 'Discover demo artists and collaborators featured in the studio showcase.';
+    description = 'Artists collaborating with Novel Music Studio across Afrobeat, Afaan Oromoo and Ethiopian music.';
   } else if (route === 'journal') {
     title = `Journal | ${brandName}`;
-    description = 'Studio notes, recording preparation checklists and production essays.';
+    description = 'Studio notes, vocal preparation checklists and production insights from Samuel Melaku.';
   } else if (route === 'journal-detail' && slug) {
     const post = content.journal.find((j) => j.slug === slug);
     if (post) {
@@ -55,7 +55,7 @@ export function updateDocumentSeo(parsed: ParsedRoute, content: SiteContent) {
     }
   } else if (route === 'contact') {
     title = `Book a Session | ${brandName}`;
-    description = 'Enquire about recording, music production, mixing or mastering sessions in Addis Ababa.';
+    description = 'Enquire about recording, music production, mixing or mastering sessions at Novel Music Studio in Adama.';
   } else if (route === 'privacy') {
     title = `Privacy Policy | ${brandName}`;
     description = `How ${brandName} handles session enquiry details and Web3Forms submissions.`;
@@ -118,7 +118,7 @@ export function updateDocumentSeo(parsed: ParsedRoute, content: SiteContent) {
   });
 
   // JSON-LD structured data (accurate, zero fabricated ratings/addresses)
-  const ldId = 'zema-json-ld';
+  const ldId = 'novel-json-ld';
   let script = document.getElementById(ldId) as HTMLScriptElement | null;
   if (!script) {
     script = document.createElement('script');

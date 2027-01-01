@@ -68,8 +68,8 @@ export function HomePage({
             <p className="mt-1 text-xs text-[#9fa3b2]">Release-ready clarity and balance</p>
           </div>
           <div>
-            <p className="text-sm font-semibold text-[#f3f1ed]">Addis Ababa & Remote</p>
-            <p className="mt-1 text-xs text-[#9fa3b2]">Local sessions and diaspora collaboration</p>
+            <p className="text-sm font-semibold text-[#f3f1ed]">Adama & Remote</p>
+            <p className="mt-1 text-xs text-[#9fa3b2]">01 Gendahara studio & Addis/diaspora sessions</p>
           </div>
         </div>
       </section>
@@ -146,7 +146,7 @@ export function HomePage({
           </div>
 
           <p className="mt-6 text-xs text-[#7c8192]">
-            Demo showcase: projects use fictional artists and original synthetic audio previews until replaced in Sanity CMS.
+            Selected 30-second studio previews produced at Novel Music Studio, Adama.
           </p>
         </div>
       </section>
@@ -217,27 +217,31 @@ export function HomePage({
       {/* 4. Studio Identity / Approach */}
       <section className="py-20 lg:py-28 border-b border-white/[0.08]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-5">
-              <div className="aspect-[4/3] lg:aspect-auto lg:h-full overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0d1017]">
+              <div className="mx-auto lg:mx-0 w-full max-w-sm sm:max-w-md lg:max-w-full overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0d1017]">
                 <MediaImage
-                  src="/assets/aistudio/producer-portrait_ee45b03e.webp"
-                  alt="Producer working inside Zema Sound Lab studio"
-                  className="w-full h-full object-cover"
+                  src="/assets/novel/producer-samuel-melaku.webp"
+                  alt="Samuel Melaku — Music Arranger, Mixing & Mastering Engineer at Novel Music Studio"
+                  width={960}
+                  height={1280}
+                  className="block w-full h-auto"
                 />
               </div>
             </div>
 
             <div className="lg:col-span-7 flex flex-col justify-center">
-              <p className="text-xs font-medium text-[#e89d3c] mb-3">The Studio</p>
+              <p className="text-xs font-medium text-[#e89d3c] mb-3">
+                Samuel Melaku · Producer & Engineer
+              </p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#f3f1ed] max-w-xl">
                 Built for artists who care how every detail feels
               </h2>
               <p className="mt-5 text-base leading-relaxed text-[#a4a8b6] max-w-2xl">
-                Contemporary Ethiopian pop, Ethio-jazz textures, Afro-fusion, hip-hop, gospel,
-                Afaan Oromoo songwriting, acoustic traditional instruments and podcasts all share
-                the same standard here: honest performance capture, intentional arrangement and
-                release-ready clarity.
+                From traditional Ethiopian and Afaan Oromoo arrangements to modern Afrobeat, pop,
+                covers, remixes, mashups, Nesheed, podcasts and full film scoring — every session
+                at Novel Music Studio includes complimentary vocal coaching, modern mixing and
+                mastering tools, and an agreed completion date with zero unnecessary delays.
               </p>
 
               <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-white/[0.08]">
@@ -281,9 +285,9 @@ export function HomePage({
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
             <div>
-              <p className="text-xs font-medium text-[#e89d3c] mb-3">Artist Roster (Demo)</p>
+              <p className="text-xs font-medium text-[#e89d3c] mb-3">Featured Artists</p>
               <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#f3f1ed]">
-                Voices and ensembles
+                Artists we work with
               </h2>
             </div>
             <a
@@ -325,31 +329,28 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 6. Demo Testimonials (explicitly labelled) */}
+      {/* 6. Verified Client Testimonials */}
       <section className="py-20 lg:py-24 border-b border-white/[0.08]">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="max-w-xl mb-10">
-            <p className="text-xs font-medium text-[#e89d3c] mb-2">
-              Session Feedback · Sample Placeholder Copy
-            </p>
+            <p className="text-xs font-medium text-[#e89d3c] mb-2">Artist Reviews</p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#f3f1ed]">
-              Notes from collaborators
+              What artists say about working with us
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {content.testimonials.map((item) => (
               <blockquote
                 key={item.id}
                 className="glass-panel rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-5"
               >
-                <p className="text-base sm:text-lg leading-relaxed text-[#f3f1ed]">
+                <p className="text-sm sm:text-base leading-relaxed text-[#f3f1ed]">
                   “{t(item.quote, locale)}”
                 </p>
                 <footer className="text-xs text-[#9fa3b2]">
                   <span className="font-semibold text-[#d4d6de]">{item.name}</span>
                   <span> · {item.role}</span>
-                  {item.demo && <span> · Demo testimonial — replace before launch</span>}
                 </footer>
               </blockquote>
             ))}

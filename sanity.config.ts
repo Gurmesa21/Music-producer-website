@@ -18,8 +18,8 @@ const dataset =
   'production';
 
 export default defineConfig({
-  name: 'zema-sound-lab',
-  title: viteEnv.VITE_STUDIO_NAME || 'ZEMA SOUND LAB CMS',
+  name: 'novel-music-studio',
+  title: viteEnv.VITE_STUDIO_NAME || 'Novel Music Studio CMS',
   projectId,
   dataset,
   basePath: '/studio',

@@ -1,9 +1,10 @@
-import { Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Clock, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { getWhatsAppUrl } from '../lib/env';
 import { ContactForm } from '../components/ContactForm';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SocialIcons } from '../components/SocialIcons';
+import { t } from '../data/demoContent';
 
 interface ContactPageProps {
   content: SiteContent;
@@ -55,11 +56,25 @@ export function ContactPage({
               <div className="flex items-start gap-3.5">
                 <MapPin className="w-5 h-5 text-[#e89d3c] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <p className="text-xs text-[#7c8192]">Location context</p>
+                  <p className="text-xs text-[#7c8192]">Studio location</p>
                   <p className="text-[#f3f1ed]">{content.brand.location.label}</p>
                   <p className="text-xs text-[#9fa3b2] mt-0.5">
-                    Timezone: {content.brand.location.timezone}
+                    Phone:{' '}
+                    <a
+                      href={`tel:+${content.brand.contact.whatsappE164 || '251968721333'}`}
+                      className="text-[#d4d6de] hover:text-[#e89d3c] font-mono tabular-nums"
+                    >
+                      +251 968 721 333
+                    </a>
                   </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3.5">
+                <Clock className="w-5 h-5 text-[#e89d3c] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <p className="text-xs text-[#7c8192]">Working hours</p>
+                  <p className="text-[#f3f1ed]">{t(content.brand.contact.hours, locale)}</p>
                 </div>
               </div>
 

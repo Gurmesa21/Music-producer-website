@@ -28,17 +28,28 @@ export function Footer({ content, locale, onNavigate }: FooterProps) {
             <a
               href={buildPath(locale, '/')}
               onClick={(e) => handleLink(e, buildPath(locale, '/'))}
-              className="font-display text-lg font-extrabold tracking-[0.12em] text-[#f3f1ed] inline-block"
+              className="inline-flex items-center gap-3 font-display text-lg font-extrabold tracking-[0.08em] text-[#f3f1ed]"
             >
-              {content.brand.name}
+              <img
+                src="/assets/novel/novel-logo.webp"
+                alt="Novel Music Studio logo"
+                className="h-10 w-10 rounded-xl object-cover border border-white/[0.14]"
+              />
+              <span>{content.brand.name}</span>
             </a>
             <p className="max-w-sm text-sm leading-relaxed text-[#a4a8b6]">
               {t(content.brand.tagline, locale)}
             </p>
-            <p className="text-xs text-[#7c8192]">
-              {content.brand.location.label} · {content.brand.location.timezone}
-            </p>
-            <SocialIcons socials={content.brand.socials} />
+            <div className="space-y-1 text-xs text-[#7c8192]">
+              <p>{content.brand.location.label}</p>
+              <p>{t(content.brand.contact.hours, locale)}</p>
+            </div>
+            <div className="pt-2">
+              <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#7c8192] mb-2.5">
+                Follow us
+              </p>
+              <SocialIcons socials={content.brand.socials} />
+            </div>
           </div>
 
           <div className="md:col-span-3 space-y-3">
@@ -73,6 +84,14 @@ export function Footer({ content, locale, onNavigate }: FooterProps) {
                 </a>
               </p>
               <p>
+                <a
+                  href={`tel:+${content.brand.contact.whatsappE164 || '251968721333'}`}
+                  className="hover:text-[#e89d3c] transition-colors font-mono tabular-nums"
+                >
+                  +251 968 721 333
+                </a>
+              </p>
+              <p>
                 {whatsappUrl ? (
                   <a
                     href={whatsappUrl}
@@ -94,9 +113,9 @@ export function Footer({ content, locale, onNavigate }: FooterProps) {
               </p>
             </div>
             <p className="text-xs text-[#7c8192] pt-2 leading-relaxed">
-              {content.demoOnly
-                ? 'Demo showcase using placeholder studio profiles, AI-generated concept imagery and original synthetic audio previews.'
-                : 'Published content managed via Sanity CMS.'}
+              {content.source === 'sanity'
+                ? 'Published content managed via Sanity CMS.'
+                : 'Led by producer Samuel Melaku in Adama, 01 Gendahara.'}
             </p>
           </div>
         </div>

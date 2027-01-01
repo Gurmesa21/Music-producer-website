@@ -12,9 +12,10 @@ function readEnv(key: string): string {
 
 export const envConfig = {
   siteUrl: readEnv('VITE_SITE_URL'),
-  studioName: readEnv('VITE_STUDIO_NAME') || 'ZEMA SOUND LAB',
-  contactEmail: readEnv('VITE_CONTACT_EMAIL') || 'hello@zema.example',
-  whatsappNumber: readEnv('VITE_WHATSAPP_NUMBER').replace(/[^\d]/g, ''),
+  studioName: readEnv('VITE_STUDIO_NAME') || 'Novel Music Studio',
+  contactEmail: readEnv('VITE_CONTACT_EMAIL') || 'NovelMusicStudio203@gmail.com',
+  whatsappNumber:
+    readEnv('VITE_WHATSAPP_NUMBER').replace(/[^\d]/g, '') || '251968721333',
 
   sanityProjectId: readEnv('VITE_SANITY_PROJECT_ID'),
   sanityDataset: readEnv('VITE_SANITY_DATASET'),
@@ -23,7 +24,13 @@ export const envConfig = {
   web3FormsAccessKey: readEnv('VITE_WEB3FORMS_ACCESS_KEY'),
 
   socials: {
-    instagram: readEnv('VITE_INSTAGRAM_URL'),
+    facebook:
+      readEnv('VITE_FACEBOOK_URL') ||
+      'https://www.facebook.com/profile.php?id=61559582347218&name=xhp_nt__fblite__profile__tab_bar',
+    telegram: readEnv('VITE_TELEGRAM_URL') || 'https://t.me/Samuelmelakuofficial',
+    instagram:
+      readEnv('VITE_INSTAGRAM_URL') ||
+      'https://www.instagram.com/novelmusicstudio?jplx=anF1NjRqMngwZHIy',
     youtube: readEnv('VITE_YOUTUBE_URL'),
     tiktok: readEnv('VITE_TIKTOK_URL'),
     spotify: readEnv('VITE_SPOTIFY_URL'),

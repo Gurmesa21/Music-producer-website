@@ -87,7 +87,7 @@ export function AudioPlayer({
             </p>
           ) : (
             <p className="text-xs text-[#7c8192] mt-1">
-              Original synthetic demo loop · Click play to listen
+              30-second studio preview · Click play to listen
             </p>
           )}
         </div>

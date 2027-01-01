@@ -5,6 +5,8 @@ interface MediaImageProps {
   src: string;
   alt: string;
   className?: string;
+  width?: number;
+  height?: number;
   loading?: 'eager' | 'lazy';
   decoding?: 'async' | 'sync' | 'auto';
   fetchPriority?: 'high' | 'low' | 'auto';
@@ -14,6 +16,8 @@ export function MediaImage({
   src,
   alt,
   className = 'w-full h-full object-cover',
+  width,
+  height,
   loading = 'lazy',
   decoding = 'async',
   fetchPriority,
@@ -37,6 +41,8 @@ export function MediaImage({
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
       loading={loading}
       decoding={decoding}
       referrerPolicy="no-referrer"

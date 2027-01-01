@@ -51,11 +51,11 @@ export function WorkPage({ content, locale, onNavigate }: WorkPageProps) {
         <header className="max-w-3xl">
           <p className="text-xs font-medium text-[#e89d3c] mb-3">Selected Work</p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#f3f1ed]">
-            Productions & demo previews
+            Productions & studio previews
           </h1>
           <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#a4a8b6]">
-            Filter by genre or studio role and listen to original synthetic preview loops. Starting
-            a new preview automatically pauses the previous track.
+            Filter by genre or studio role and listen to 30-second previews produced at Novel Music
+            Studio in Adama. Starting a new preview automatically pauses the previous track.
           </p>
         </header>
 

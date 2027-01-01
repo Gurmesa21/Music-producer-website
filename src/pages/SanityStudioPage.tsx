@@ -13,7 +13,7 @@ export default function SanityStudioPage({ onNavigate }: SanityStudioPageProps) 
   const studioConfig = useMemo(() => {
     if (!isSanityConfigured) return null;
     return defineConfig({
-      name: 'zema-sound-lab',
+      name: 'novel-music-studio',
       title: `${envConfig.studioName} CMS`,
       projectId: envConfig.sanityProjectId,
       dataset: envConfig.sanityDataset,

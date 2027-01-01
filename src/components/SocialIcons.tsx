@@ -1,6 +1,8 @@
 import { isValidExternalUrl } from '../lib/env';
 
 interface SocialsMap {
+  facebook: string;
+  telegram: string;
   instagram: string;
   youtube: string;
   tiktok: string;
@@ -17,6 +19,16 @@ const ITEMS: Array<{
   label: string;
   path: string;
 }> = [
+  {
+    key: 'facebook',
+    label: 'Facebook',
+    path: 'M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z',
+  },
+  {
+    key: 'telegram',
+    label: 'Telegram',
+    path: 'M21.94 4.33c-.2-.21-.51-.27-.8-.18L2.68 11.27c-.35.13-.58.47-.56.85.02.38.28.7.64.79l4.71 1.32 1.85 5.4c.1.3.37.51.68.54h.07c.29 0 .56-.16.7-.42l2.63-3.17 4.74 3.49c.15.11.33.17.52.17.13 0 .25-.03.37-.08.25-.12.44-.35.5-.63l3.18-14.37c.08-.31-.02-.64-.27-.85zM9.72 14.35l-.29 3.2-1.22-3.57 9.9-6.64-8.39 7.01z',
+  },
   {
     key: 'instagram',
     label: 'Instagram',
@@ -49,7 +61,7 @@ export function SocialIcons({ socials }: SocialIconsProps) {
   if (active.length === 0) return null;
 
   return (
-    <div className="flex items-center gap-2.5" aria-label="Social profiles">
+    <div className="flex flex-wrap items-center gap-2.5" aria-label="Social profiles">
       {active.map((item) => (
         <a
           key={item.key}
@@ -58,11 +70,11 @@ export function SocialIcons({ socials }: SocialIconsProps) {
           rel="noopener noreferrer"
           aria-label={item.label}
           title={item.label}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.1] text-[#a4a8b6] hover:text-[#f3f1ed] hover:border-[#e89d3c]/50 transition-colors"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/[0.12] bg-white/[0.03] text-[#c4c8d4] hover:text-[#e89d3c] hover:border-[#e89d3c]/60 hover:bg-[#e89d3c]/10 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e89d3c]/60"
         >
           <svg
             viewBox="0 0 24 24"
-            className="w-4 h-4 fill-current"
+            className="w-[18px] h-[18px] fill-current"
             aria-hidden="true"
           >
             <path d={item.path} />
