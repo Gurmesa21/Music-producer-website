@@ -4,6 +4,7 @@ import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
 import { envConfig, isWeb3FormsConfigured } from '../lib/env';
 import { t } from '../data/demoContent';
+import { getUiCopy } from '../data/uiCopy';
 
 interface ContactFormProps {
   content: SiteContent;
@@ -28,67 +29,13 @@ interface FormState {
 
 type Errors = Partial<Record<keyof FormState, string>>;
 
-const LABELS = {
-  en: {
-    name: 'Full name',
-    email: 'Email address',
-    phone: 'Phone / WhatsApp (optional)',
-    projectName: 'Artist or project name',
-    service: 'Requested service',
-    genre: 'Genre or musical style',
-    preferredDate: 'Preferred date / timeframe (optional)',
-    budget: 'Estimated budget (optional)',
-    message: 'Tell us about your project',
-    consent: 'I agree that my enquiry details may be processed via Web3Forms to respond to my request.',
-    submit: 'Send Session Enquiry',
-    submitting: 'Sending enquiry...',
-    requiredError: 'This field is required.',
-    emailError: 'Please enter a valid email address.',
-    consentError: 'Please confirm privacy consent before submitting.',
-  },
-  am: {
-    name: 'ሙሉ ስም',
-    email: 'ኢሜይል አድራሻ',
-    phone: 'ስልክ / ዋትስአፕ (አማራጭ)',
-    projectName: 'የአርቲስት ወይም የፕሮጀክት ስም',
-    service: 'የሚፈለገው አገልግሎት',
-    genre: 'የሙዚቃ ዓይነት',
-    preferredDate: 'የተመረጠ ቀን (አማራጭ)',
-    budget: 'ግምታዊ በጀት (አማራጭ)',
-    message: 'ስለ ፕሮጀክትዎ ይንገሩን',
-    consent: 'ጥያቄዬን ለመመለስ የግል መረጃዬ በWeb3Forms እንዲተላለፍ እስማማለሁ።',
-    submit: 'ጥያቄ ይላኩ',
-    submitting: 'በመላክ ላይ...',
-    requiredError: 'ይህ መስክ አስፈላጊ ነው።',
-    emailError: 'እባክዎ ትክክለኛ ኢሜይል ያስገቡ።',
-    consentError: 'ከመላክዎ በፊት የግላዊነት ፈቃድ ያረጋግጡ።',
-  },
-  om: {
-    name: 'Maqaa guutuu',
-    email: 'Teessoo imeelii',
-    phone: 'Bilbila / WhatsApp (filannoo)',
-    projectName: 'Maqaa artistii yookaan pirojektii',
-    service: 'Tajaajila barbaadamu',
-    genre: 'Gosa muuziqaa',
-    preferredDate: 'Guyyaa filatamaa (filannoo)',
-    budget: 'Baajata tilmaamaa (filannoo)',
-    message: 'Waa’ee pirojektii keessanii nuuf barreessaa',
-    consent: 'Gaaffii koo deebisuuf odeeffannoon koo karaa Web3Forms akka darbu walii gala.',
-    submit: 'Gaaffii Ergaa',
-    submitting: 'Ergaa jira...',
-    requiredError: 'Bakki kun guutamuu qaba.',
-    emailError: 'Maaloo imeelii sirrii galchaa.',
-    consentError: 'Osoo hin ergin dura hayyama dhuunfaa mirkaneessaa.',
-  },
-} as const;
-
 export function ContactForm({
   content,
   locale,
   initialServiceSlug = '',
   onNavigate,
 }: ContactFormProps) {
-  const copy = LABELS[locale];
+  const copy = getUiCopy(locale).contact.form;
   const defaultService =
     content.services.find((s) => s.slug === initialServiceSlug)?.slug ||
     content.services[0]?.slug ||
@@ -238,9 +185,7 @@ export function ContactForm({
       const data = (await res.json()) as { success?: boolean; message?: string };
       if (!res.ok || !data?.success) {
         setStatus('error');
-        setServerError(
-          data?.message || 'Submission could not be delivered right now. Please try email instead.',
-        );
+        setServerError(data?.message || copy.errorDefault);
         return;
       }
 
@@ -254,7 +199,7 @@ export function ContactForm({
       setStatus('success');
     } catch {
       setStatus('error');
-      setServerError('Network error while sending enquiry. Your details are preserved below.');
+      setServerError(copy.errorNetwork);
     }
   };
 
@@ -293,7 +238,7 @@ export function ContactForm({
             onChange={(e) => updateField('name', e.target.value)}
             className={inputClass}
             aria-invalid={Boolean(errors.name)}
-            placeholder="Dawit Bekele"
+            placeholder={copy.namePlaceholder}
           />
           {errors.name && (
             <p className="mt-1.5 text-xs text-[#f29f6d]" role="alert">
@@ -314,7 +259,7 @@ export function ContactForm({
             onChange={(e) => updateField('email', e.target.value)}
             className={inputClass}
             aria-invalid={Boolean(errors.email)}
-            placeholder="artist@example.com"
+            placeholder={copy.emailPlaceholder}
           />
           {errors.email && (
             <p className="mt-1.5 text-xs text-[#f29f6d]" role="alert">
@@ -336,7 +281,7 @@ export function ContactForm({
             onChange={(e) => updateField('projectName', e.target.value)}
             className={inputClass}
             aria-invalid={Boolean(errors.projectName)}
-            placeholder="Single / EP / Artist Name"
+            placeholder={copy.projectPlaceholder}
           />
           {errors.projectName && (
             <p className="mt-1.5 text-xs text-[#f29f6d]" role="alert">
@@ -356,7 +301,7 @@ export function ContactForm({
             value={form.phone}
             onChange={(e) => updateField('phone', e.target.value)}
             className={inputClass}
-            placeholder="+251 ..."
+            placeholder={copy.phonePlaceholder}
           />
         </div>
       </div>
@@ -390,7 +335,7 @@ export function ContactForm({
             value={form.genre}
             onChange={(e) => updateField('genre', e.target.value)}
             className={inputClass}
-            placeholder="Ethio-soul, Afro-pop, gospel, podcast..."
+            placeholder={copy.genrePlaceholder}
           />
         </div>
       </div>
@@ -406,7 +351,7 @@ export function ContactForm({
             value={form.preferredDate}
             onChange={(e) => updateField('preferredDate', e.target.value)}
             className={inputClass}
-            placeholder="e.g. Next month, weekday afternoons"
+            placeholder={copy.datePlaceholder}
           />
         </div>
 
@@ -420,7 +365,7 @@ export function ContactForm({
             value={form.budget}
             onChange={(e) => updateField('budget', e.target.value)}
             className={inputClass}
-            placeholder="ETB or USD range"
+            placeholder={copy.budgetPlaceholder}
           />
         </div>
       </div>
@@ -435,7 +380,7 @@ export function ContactForm({
           value={form.message}
           onChange={(e) => updateField('message', e.target.value)}
           aria-invalid={Boolean(errors.message)}
-          placeholder="Share reference tracks, timeline, number of songs or instruments needed..."
+          placeholder={copy.messagePlaceholder}
           className="w-full rounded-lg border border-white/[0.12] bg-[#0b0d12] px-3.5 py-3 text-sm text-[#f3f1ed] placeholder:text-[#6f7485] focus:border-[#e89d3c] focus:outline-none transition-colors resize-y"
         />
         {errors.message && (
@@ -463,7 +408,7 @@ export function ContactForm({
               }}
               className="text-[#f3f1ed] underline underline-offset-2 hover:text-[#e89d3c]"
             >
-              Privacy Policy
+              {copy.privacyPolicy}
             </a>
           </span>
         </label>
@@ -482,19 +427,15 @@ export function ContactForm({
           <div className="flex items-start gap-3">
             <Info className="w-5 h-5 shrink-0 text-[#e89d3c] mt-0.5" aria-hidden="true" />
             <div className="space-y-2.5">
-              <p className="font-medium">Form delivery is not yet connected</p>
-              <p className="text-xs leading-relaxed text-[#d4d6de]">
-                Add <code className="font-mono text-[#f3f1ed]">VITE_WEB3FORMS_ACCESS_KEY</code> in your
-                Cloudflare Pages environment variables to enable live form submissions. Nothing was
-                discarded—send your draft directly via email or copy it below.
-              </p>
+              <p className="font-medium">{copy.unconfiguredTitle}</p>
+              <p className="text-xs leading-relaxed text-[#d4d6de]">{copy.unconfiguredBody}</p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <a
                   href={buildMailtoHref()}
                   className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#e89d3c] px-3.5 text-xs font-semibold text-[#07080b] hover:bg-[#f2af57] transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                  Open email draft
+                  {copy.openDraft}
                 </a>
                 <button
                   type="button"
@@ -502,7 +443,7 @@ export function ContactForm({
                   className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.15] px-3.5 text-xs font-medium text-[#f3f1ed] hover:bg-white/[0.06] transition-colors cursor-pointer"
                 >
                   <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                  {copied ? 'Copied enquiry draft' : 'Copy message'}
+                  {copied ? copy.copiedDraft : copy.copyMessage}
                 </button>
               </div>
             </div>
@@ -518,10 +459,12 @@ export function ContactForm({
           <div className="flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-400 mt-0.5" aria-hidden="true" />
             <div>
-              <p className="font-medium">Session enquiry sent</p>
+              <p className="font-medium">{copy.successTitle}</p>
               <p className="mt-1 text-xs text-[#d4d6de]">
-                Thank you{submittedInfo?.name ? `, ${submittedInfo.name}` : ''}. Your enquiry has
-                been delivered{submittedInfo?.email ? ` and the studio will respond to ${submittedInfo.email}` : ''}. The form has been cleared for a new request.
+                {copy.successBodyPrefix}
+                {submittedInfo?.name ? `, ${submittedInfo.name}` : ''}. {copy.successBodyMiddle}
+                {submittedInfo?.email ? ` (${copy.successBodyRespond}: ${submittedInfo.email})` : ''}.{' '}
+                {copy.successBodyEnd}
               </p>
             </div>
           </div>
@@ -536,14 +479,14 @@ export function ContactForm({
           <div className="flex items-start gap-3">
             <AlertCircle className="w-5 h-5 shrink-0 text-rose-400 mt-0.5" aria-hidden="true" />
             <div className="space-y-2">
-              <p className="font-medium">Submission failed</p>
+              <p className="font-medium">{copy.errorTitle}</p>
               <p className="text-xs text-[#d4d6de]">{serverError}</p>
               <a
                 href={buildMailtoHref()}
                 className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.18] px-3.5 text-xs font-medium text-[#f3f1ed] hover:bg-white/[0.08]"
               >
                 <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                Send via email instead
+                {copy.sendEmailInstead}
               </a>
             </div>
           </div>
@@ -560,11 +503,7 @@ export function ContactForm({
           <span>{status === 'submitting' ? copy.submitting : copy.submit}</span>
         </button>
 
-        {!isWeb3FormsConfigured && (
-          <p className="text-xs text-[#9fa3b2]">
-            Demo mode: live delivery activates once configured in Cloudflare.
-          </p>
-        )}
+        {!isWeb3FormsConfigured && <p className="text-xs text-[#9fa3b2]">{copy.demoNote}</p>}
       </div>
     </form>
   );

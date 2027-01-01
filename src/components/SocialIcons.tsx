@@ -12,6 +12,7 @@ interface SocialsMap {
 
 interface SocialIconsProps {
   socials: SocialsMap;
+  ariaLabel?: string;
 }
 
 const ITEMS: Array<{
@@ -56,12 +57,12 @@ const ITEMS: Array<{
   },
 ];
 
-export function SocialIcons({ socials }: SocialIconsProps) {
+export function SocialIcons({ socials, ariaLabel = 'Social profiles' }: SocialIconsProps) {
   const active = ITEMS.filter((item) => isValidExternalUrl(socials[item.key]));
   if (active.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5" aria-label="Social profiles">
+    <div className="flex flex-wrap items-center gap-2.5" aria-label={ariaLabel}>
       {active.map((item) => (
         <a
           key={item.key}

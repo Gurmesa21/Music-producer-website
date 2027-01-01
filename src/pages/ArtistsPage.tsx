@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
 import { t } from '../data/demoContent';
+import { getUiCopy, translateTag } from '../data/uiCopy';
 import { MediaImage } from '../components/MediaImage';
 
 interface ArtistsPageProps {
@@ -12,6 +13,7 @@ interface ArtistsPageProps {
 }
 
 export function ArtistsPage({ content, locale, onNavigate }: ArtistsPageProps) {
+  const ui = getUiCopy(locale).artists;
   const [genre, setGenre] = useState('All');
 
   const genres = useMemo(() => {
@@ -37,17 +39,14 @@ export function ArtistsPage({ content, locale, onNavigate }: ArtistsPageProps) {
     <div className="ambient-backdrop py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-12">
         <header className="max-w-3xl">
-          <p className="text-xs font-medium text-[#e89d3c] mb-3">Featured Artists</p>
+          <p className="text-xs font-medium text-[#e89d3c] mb-3">{ui.eyebrow}</p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#f3f1ed]">
-            Collaborators across styles
+            {ui.title}
           </h1>
-          <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#a4a8b6]">
-            Artists and vocalists partnering with Novel Music Studio across Afrobeat, Afaan Oromoo
-            and contemporary Ethiopian music.
-          </p>
+          <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#a4a8b6]">{ui.intro}</p>
         </header>
 
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter artists by genre">
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={ui.filterAria}>
           {genres.map((item) => {
             const active = genre === item;
             return (
@@ -61,7 +60,7 @@ export function ArtistsPage({ content, locale, onNavigate }: ArtistsPageProps) {
                     : 'bg-white/[0.04] text-[#c7cad4] hover:bg-white/[0.09] hover:text-white'
                 }`}
               >
-                {item}
+                {translateTag(item, locale)}
               </button>
             );
           })}
@@ -80,12 +79,14 @@ export function ArtistsPage({ content, locale, onNavigate }: ArtistsPageProps) {
                 <div className="aspect-square overflow-hidden bg-[#0d1017]">
                   <MediaImage
                     src={artist.portrait}
-                    alt={`${artist.name} portrait`}
+                    alt={`${artist.name} ${ui.portraitSuffix}`}
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="p-6 flex flex-col flex-1">
-                  <p className="text-xs text-[#9fa3b2]">{artist.genres.join(' · ')}</p>
+                  <p className="text-xs text-[#9fa3b2]">
+                    {artist.genres.map((g) => translateTag(g, locale)).join(' · ')}
+                  </p>
                   <h2 className="mt-2 font-display text-2xl font-bold text-[#f3f1ed]">
                     {artist.name}
                   </h2>
@@ -103,7 +104,9 @@ export function ArtistsPage({ content, locale, onNavigate }: ArtistsPageProps) {
                         }
                         className="inline-flex items-center gap-1.5 text-sm font-medium text-[#f3f1ed] hover:text-[#e89d3c] transition-colors"
                       >
-                        <span>Hear {linkedProject.title}</span>
+                        <span>
+                          {ui.hearPrefix} {linkedProject.title}
+                        </span>
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </a>
                     </div>

@@ -3,6 +3,7 @@ import { ArrowLeft, Check, Share2 } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
 import { t } from '../data/demoContent';
+import { getUiCopy, translateTag } from '../data/uiCopy';
 import { MediaImage } from '../components/MediaImage';
 
 interface JournalDetailPageProps {
@@ -18,6 +19,7 @@ export function JournalDetailPage({
   slug,
   onNavigate,
 }: JournalDetailPageProps) {
+  const ui = getUiCopy(locale).journal;
   const [copied, setCopied] = useState(false);
   const post = content.journal.find((p) => p.slug === slug);
 
@@ -29,14 +31,14 @@ export function JournalDetailPage({
   if (!post) {
     return (
       <div className="mx-auto max-w-3xl px-5 sm:px-8 py-24 text-center">
-        <h1 className="font-display text-3xl font-bold text-[#f3f1ed]">Article not found</h1>
+        <h1 className="font-display text-3xl font-bold text-[#f3f1ed]">{ui.notFoundTitle}</h1>
         <a
           href={buildPath(locale, '/journal')}
           onClick={(e) => handleLink(e, buildPath(locale, '/journal'))}
           className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-[#e89d3c] px-5 text-sm font-semibold text-[#07080b]"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>Back to Journal</span>
+          <span>{ui.backToJournal}</span>
         </a>
       </div>
     );
@@ -62,7 +64,7 @@ export function JournalDetailPage({
             className="inline-flex items-center gap-2 text-sm text-[#a4a8b6] hover:text-[#f3f1ed] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>Back to Journal</span>
+            <span>{ui.backToJournal}</span>
           </a>
 
           <button
@@ -73,12 +75,12 @@ export function JournalDetailPage({
             {copied ? (
               <>
                 <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
-                <span>Link copied</span>
+                <span>{ui.linkCopied}</span>
               </>
             ) : (
               <>
                 <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Share</span>
+                <span>{ui.share}</span>
               </>
             )}
           </button>
@@ -86,13 +88,16 @@ export function JournalDetailPage({
 
         <header className="space-y-4">
           <p className="text-xs text-[#e89d3c] font-medium">
-            {post.category} · <span className="font-mono tabular-nums">{post.date}</span> ·{' '}
-            {post.readMinutes} min read
+            {translateTag(post.category, locale)} ·{' '}
+            <span className="font-mono tabular-nums">{post.date}</span> · {post.readMinutes}{' '}
+            {ui.minRead}
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] leading-[1.12] text-[#f3f1ed]">
             {t(post.title, locale)}
           </h1>
-          <p className="text-sm text-[#9fa3b2]">By {post.author}</p>
+          <p className="text-sm text-[#9fa3b2]">
+            {ui.by} {translateTag(post.author, locale)}
+          </p>
         </header>
 
         <div className="aspect-[16/9] overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0d1017]">

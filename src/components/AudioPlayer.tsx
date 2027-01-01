@@ -1,17 +1,22 @@
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { AudioTrack, formatTime, useAudio } from '../context/AudioContext';
+import { Locale } from '../types/content';
+import { getUiCopy } from '../data/uiCopy';
 
 interface AudioPlayerProps {
   track: AudioTrack;
+  locale: Locale;
   durationHint?: string;
   variant?: 'compact' | 'full';
 }
 
 export function AudioPlayer({
   track,
-  durationHint = '0:09',
+  locale,
+  durationHint = '0:30',
   variant = 'compact',
 }: AudioPlayerProps) {
+  const ui = getUiCopy(locale).audio;
   const {
     currentTrack,
     isPlaying,
@@ -38,13 +43,13 @@ export function AudioPlayer({
           ? 'glass-panel rounded-2xl p-5 sm:p-6'
           : 'pt-4 mt-4 border-t border-white/[0.08]'
       }
-      aria-label={`Audio preview player for ${track.title}`}
+      aria-label={`${track.title} — ${ui.previewHint}`}
     >
       <div className="flex items-center gap-3.5">
         <button
           type="button"
           onClick={() => playTrack(track)}
-          aria-label={activePlaying ? `Pause ${track.title}` : `Play ${track.title} demo preview`}
+          aria-label={activePlaying ? `${ui.pauseLabel} ${track.title}` : `${ui.playLabel} ${track.title}`}
           className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e89d3c] text-[#07080b] transition-colors hover:bg-[#f2af57] cursor-pointer"
         >
           {activePlaying ? (
@@ -77,18 +82,14 @@ export function AudioPlayer({
               }
               seekTo(Number(e.target.value));
             }}
-            aria-label={`Seek position for ${track.title}`}
+            aria-label={`${ui.seekLabel} ${track.title}`}
             className="studio-range w-full block h-4"
           />
 
           {hasError && isActive ? (
-            <p className="text-xs text-[#f29f6d] mt-1">
-              Audio preview could not be loaded. Please try again.
-            </p>
+            <p className="text-xs text-[#f29f6d] mt-1">{ui.error}</p>
           ) : (
-            <p className="text-xs text-[#7c8192] mt-1">
-              30-second studio preview · Click play to listen
-            </p>
+            <p className="text-xs text-[#7c8192] mt-1">{ui.previewHint}</p>
           )}
         </div>
 
@@ -97,7 +98,7 @@ export function AudioPlayer({
             <button
               type="button"
               onClick={toggleMute}
-              aria-label={isMuted ? 'Unmute audio' : 'Mute audio'}
+              aria-label={isMuted ? ui.unmute : ui.mute}
               className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/[0.1] text-[#a4a8b6] hover:text-[#f3f1ed] hover:border-white/[0.2] transition-colors cursor-pointer"
             >
               {isMuted || volume === 0 ? (
@@ -113,7 +114,7 @@ export function AudioPlayer({
               step={0.05}
               value={isMuted ? 0 : volume}
               onChange={(e) => setVolume(Number(e.target.value))}
-              aria-label="Volume"
+              aria-label={ui.volume}
               className="studio-range w-20"
             />
           </div>

@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
 import { t } from '../data/demoContent';
+import { getUiCopy, translateTag } from '../data/uiCopy';
 import { MediaImage } from '../components/MediaImage';
 import { AudioPlayer } from '../components/AudioPlayer';
 
@@ -13,6 +14,7 @@ interface WorkDetailPageProps {
 }
 
 export function WorkDetailPage({ content, locale, slug, onNavigate }: WorkDetailPageProps) {
+  const ui = getUiCopy(locale).work;
   const project = content.projects.find((p) => p.slug === slug);
 
   const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
@@ -23,17 +25,15 @@ export function WorkDetailPage({ content, locale, slug, onNavigate }: WorkDetail
   if (!project) {
     return (
       <div className="mx-auto max-w-3xl px-5 sm:px-8 py-24 text-center">
-        <h1 className="font-display text-3xl font-bold text-[#f3f1ed]">Project not found</h1>
-        <p className="mt-3 text-sm text-[#a4a8b6]">
-          The requested release could not be located in the current catalogue.
-        </p>
+        <h1 className="font-display text-3xl font-bold text-[#f3f1ed]">{ui.notFoundTitle}</h1>
+        <p className="mt-3 text-sm text-[#a4a8b6]">{ui.notFoundBody}</p>
         <a
           href={buildPath(locale, '/work')}
           onClick={(e) => handleLink(e, buildPath(locale, '/work'))}
           className="mt-6 inline-flex h-11 items-center gap-2 rounded-lg bg-[#e89d3c] px-5 text-sm font-semibold text-[#07080b]"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>Back to Selected Work</span>
+          <span>{ui.backToWork}</span>
         </a>
       </div>
     );
@@ -50,14 +50,14 @@ export function WorkDetailPage({ content, locale, slug, onNavigate }: WorkDetail
           className="inline-flex items-center gap-2 text-sm text-[#a4a8b6] hover:text-[#f3f1ed] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>Back to Selected Work</span>
+          <span>{ui.backToWork}</span>
         </a>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 aspect-square overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0d1017]">
             <MediaImage
               src={project.cover}
-              alt={`${project.title} cover image`}
+              alt={`${project.title} ${ui.coverAltSuffix}`}
               loading="eager"
               className="w-full h-full object-cover"
             />
@@ -66,21 +66,25 @@ export function WorkDetailPage({ content, locale, slug, onNavigate }: WorkDetail
           <div className="lg:col-span-7 space-y-6">
             <div>
               <p className="text-xs text-[#e89d3c] font-medium mb-2">
-                {project.genre} · <span className="font-mono tabular-nums">{project.year}</span>
-                {project.demo ? ' · Demo concept' : ''}
+                {translateTag(project.genre, locale)} ·{' '}
+                <span className="font-mono tabular-nums">{project.year}</span>
+                {project.demo ? ` · ${ui.demoBadge}` : ''}
               </p>
               <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#f3f1ed]">
                 {project.title}
               </h1>
-              <p className="mt-2 text-lg text-[#a4a8b6]">{project.artist}</p>
+              <p className="mt-2 text-lg text-[#a4a8b6]">
+                {translateTag(project.artist, locale)}
+              </p>
             </div>
 
             <AudioPlayer
+              locale={locale}
               variant="full"
               track={{
                 id: project.slug,
                 title: project.title,
-                artist: project.artist,
+                artist: translateTag(project.artist, locale),
                 src: project.audio,
                 cover: project.cover,
               }}
@@ -94,11 +98,13 @@ export function WorkDetailPage({ content, locale, slug, onNavigate }: WorkDetail
 
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-6 border-t border-white/[0.08] text-sm">
               <div>
-                <dt className="text-xs text-[#7c8192]">Studio roles</dt>
-                <dd className="mt-1 text-[#f3f1ed]">{project.services.join(', ')}</dd>
+                <dt className="text-xs text-[#7c8192]">{ui.studioRoles}</dt>
+                <dd className="mt-1 text-[#f3f1ed]">
+                  {project.services.map((s) => translateTag(s, locale)).join(', ')}
+                </dd>
               </div>
               <div>
-                <dt className="text-xs text-[#7c8192]">Credits</dt>
+                <dt className="text-xs text-[#7c8192]">{ui.credits}</dt>
                 <dd className="mt-1 text-[#f3f1ed]">{project.credits}</dd>
               </div>
             </dl>
@@ -118,7 +124,7 @@ export function WorkDetailPage({ content, locale, slug, onNavigate }: WorkDetail
 
         {/* Related work */}
         <section className="pt-12 border-t border-white/[0.08]">
-          <h2 className="font-display text-2xl font-bold text-[#f3f1ed] mb-7">Related projects</h2>
+          <h2 className="font-display text-2xl font-bold text-[#f3f1ed] mb-7">{ui.relatedTitle}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {related.map((item) => (
               <a
@@ -136,12 +142,14 @@ export function WorkDetailPage({ content, locale, slug, onNavigate }: WorkDetail
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs text-[#9fa3b2]">
-                    {item.genre} · {item.year}
+                    {translateTag(item.genre, locale)} · {item.year}
                   </p>
                   <p className="font-display text-lg font-bold text-[#f3f1ed] truncate mt-1">
                     {item.title}
                   </p>
-                  <p className="text-sm text-[#a4a8b6] truncate">{item.artist}</p>
+                  <p className="text-sm text-[#a4a8b6] truncate">
+                    {translateTag(item.artist, locale)}
+                  </p>
                 </div>
               </a>
             ))}

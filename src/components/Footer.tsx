@@ -2,6 +2,7 @@ import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
 import { getWhatsAppUrl } from '../lib/env';
 import { t } from '../data/demoContent';
+import { getLocationLabel, getUiCopy } from '../data/uiCopy';
 import { SocialIcons } from './SocialIcons';
 
 interface FooterProps {
@@ -16,6 +17,7 @@ export function Footer({ content, locale, onNavigate }: FooterProps) {
     onNavigate(path);
   };
 
+  const ui = getUiCopy(locale);
   const whatsappUrl = getWhatsAppUrl(
     `Hello ${content.brand.name}, I would like to enquire about a studio session.`,
   );
@@ -41,19 +43,19 @@ export function Footer({ content, locale, onNavigate }: FooterProps) {
               {t(content.brand.tagline, locale)}
             </p>
             <div className="space-y-1 text-xs text-[#7c8192]">
-              <p>{content.brand.location.label}</p>
+              <p>{getLocationLabel(locale, content.brand.location.label)}</p>
               <p>{t(content.brand.contact.hours, locale)}</p>
             </div>
             <div className="pt-2">
               <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#7c8192] mb-2.5">
-                Follow us
+                {ui.footer.followUs}
               </p>
-              <SocialIcons socials={content.brand.socials} />
+              <SocialIcons socials={content.brand.socials} ariaLabel={ui.footer.socialProfiles} />
             </div>
           </div>
 
           <div className="md:col-span-3 space-y-3">
-            <p className="text-xs font-semibold text-[#f3f1ed]">Explore</p>
+            <p className="text-xs font-semibold text-[#f3f1ed]">{ui.footer.explore}</p>
             <ul className="space-y-2.5 text-sm text-[#a4a8b6]">
               {content.navigation.map((item) => {
                 const href = buildPath(locale, `/${item.key}`);
@@ -73,7 +75,7 @@ export function Footer({ content, locale, onNavigate }: FooterProps) {
           </div>
 
           <div className="md:col-span-4 space-y-3">
-            <p className="text-xs font-semibold text-[#f3f1ed]">Enquiries</p>
+            <p className="text-xs font-semibold text-[#f3f1ed]">{ui.footer.enquiries}</p>
             <div className="space-y-2.5 text-sm text-[#a4a8b6]">
               <p>
                 <a
@@ -99,7 +101,7 @@ export function Footer({ content, locale, onNavigate }: FooterProps) {
                     rel="noopener noreferrer"
                     className="hover:text-[#e89d3c] transition-colors"
                   >
-                    WhatsApp enquiry
+                    {ui.footer.whatsappEnquiry}
                   </a>
                 ) : (
                   <a
@@ -113,21 +115,21 @@ export function Footer({ content, locale, onNavigate }: FooterProps) {
               </p>
             </div>
             <p className="text-xs text-[#7c8192] pt-2 leading-relaxed">
-              {content.source === 'sanity'
-                ? 'Published content managed via Sanity CMS.'
-                : 'Led by producer Samuel Melaku in Adama, 01 Gendahara.'}
+              {content.source === 'sanity' ? ui.footer.cmsNote : ui.footer.ledBy}
             </p>
           </div>
         </div>
 
         <div className="mt-12 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#7c8192]">
-          <p>© {new Date().getFullYear()} {content.brand.name}. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} {content.brand.name}. {ui.footer.rights}
+          </p>
           <a
             href={buildPath(locale, '/privacy')}
             onClick={(e) => handleLink(e, buildPath(locale, '/privacy'))}
             className="hover:text-[#f3f1ed] transition-colors"
           >
-            Privacy Policy
+            {ui.footer.privacyPolicy}
           </a>
         </div>
       </div>

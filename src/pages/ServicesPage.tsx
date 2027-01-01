@@ -3,6 +3,7 @@ import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
 import { t } from '../data/demoContent';
+import { getUiCopy } from '../data/uiCopy';
 import { MediaImage } from '../components/MediaImage';
 
 interface ServicesPageProps {
@@ -12,6 +13,7 @@ interface ServicesPageProps {
 }
 
 export function ServicesPage({ content, locale, onNavigate }: ServicesPageProps) {
+  const ui = getUiCopy(locale).services;
   const [expandedSlug, setExpandedSlug] = useState<string | null>(
     content.services[0]?.slug ?? null,
   );
@@ -25,14 +27,11 @@ export function ServicesPage({ content, locale, onNavigate }: ServicesPageProps)
     <div className="ambient-backdrop py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-14">
         <header className="max-w-3xl">
-          <p className="text-xs font-medium text-[#e89d3c] mb-3">Services</p>
+          <p className="text-xs font-medium text-[#e89d3c] mb-3">{ui.eyebrow}</p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#f3f1ed]">
-            Production, recording and finishing
+            {ui.title}
           </h1>
-          <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#a4a8b6]">
-            Choose a single stage or partner across the entire release. Select any service below to
-            review typical deliverables and prefill your session enquiry.
-          </p>
+          <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#a4a8b6]">{ui.intro}</p>
         </header>
 
         <div className="grid grid-cols-1 gap-6">
@@ -44,11 +43,11 @@ export function ServicesPage({ content, locale, onNavigate }: ServicesPageProps)
                 key={service.slug}
                 className="glass-panel rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12"
               >
-                <div className="lg:col-span-4 aspect-[16/10] lg:aspect-auto bg-[#0d1017]">
+                <div className="relative lg:col-span-4 aspect-[16/10] lg:aspect-auto lg:min-h-[220px] overflow-hidden bg-[#0d1017]">
                   <MediaImage
                     src={service.image}
                     alt={t(service.title, locale)}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover lg:absolute lg:inset-0"
                   />
                 </div>
 
@@ -71,7 +70,7 @@ export function ServicesPage({ content, locale, onNavigate }: ServicesPageProps)
                         onClick={() => setExpandedSlug(isOpen ? null : service.slug)}
                         className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-white/[0.12] px-3 text-xs font-medium text-[#d4d6de] hover:border-[#e89d3c]/50 hover:text-white transition-colors shrink-0 cursor-pointer"
                       >
-                        <span>{isOpen ? 'Hide details' : 'View details'}</span>
+                        <span>{isOpen ? ui.hideDetails : ui.viewDetails}</span>
                         <ChevronDown
                           className={`w-4 h-4 transition-transform duration-200 ${
                             isOpen ? 'rotate-180' : ''
@@ -87,7 +86,7 @@ export function ServicesPage({ content, locale, onNavigate }: ServicesPageProps)
 
                     <div id={panelId} hidden={!isOpen} className="mt-5 pt-5 border-t border-white/[0.08]">
                       <p className="text-xs font-semibold text-[#f3f1ed] mb-3">
-                        Included in this workflow
+                        {ui.includedTitle}
                       </p>
                       <ul className="space-y-2 text-sm text-[#a4a8b6]">
                         {service.deliverables.map((item, i) => (
@@ -101,9 +100,7 @@ export function ServicesPage({ content, locale, onNavigate }: ServicesPageProps)
                   </div>
 
                   <div className="mt-6 pt-5 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4">
-                    <span className="text-xs text-[#9fa3b2]">
-                      Custom quotes available in ETB or USD
-                    </span>
+                    <span className="text-xs text-[#9fa3b2]">{ui.quotesNote}</span>
                     <a
                       href={buildPath(locale, '/contact', `?service=${service.slug}#enquiry`)}
                       onClick={(e) =>
@@ -114,7 +111,7 @@ export function ServicesPage({ content, locale, onNavigate }: ServicesPageProps)
                       }
                       className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#e89d3c] px-4 text-xs font-semibold text-[#07080b] hover:bg-[#f2af57] transition-colors whitespace-nowrap"
                     >
-                      <span>Request this service</span>
+                      <span>{ui.requestService}</span>
                       <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </div>

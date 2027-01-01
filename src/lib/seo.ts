@@ -2,6 +2,7 @@ import { Locale, SiteContent } from '../types/content';
 import { ParsedRoute, buildPath } from './router';
 import { getCanonicalBaseUrl } from './env';
 import { t } from '../data/demoContent';
+import { getUiCopy } from '../data/uiCopy';
 
 function upsertMeta(selector: string, attr: 'content' | 'href', value: string, create?: () => HTMLElement) {
   let el = document.querySelector(selector);
@@ -19,6 +20,7 @@ export function updateDocumentSeo(parsed: ParsedRoute, content: SiteContent) {
   document.documentElement.lang = locale;
   document.documentElement.dir = 'ltr';
 
+  const ui = getUiCopy(locale);
   const brandName = content.brand.name;
   let title = t(content.seo.home.title, locale);
   let description = t(content.seo.home.description, locale);
@@ -27,14 +29,14 @@ export function updateDocumentSeo(parsed: ParsedRoute, content: SiteContent) {
     title = `CMS Studio | ${brandName}`;
     description = `Sanity CMS workspace for ${brandName}.`;
   } else if (route === 'studio') {
-    title = `Studio | ${brandName}`;
-    description = 'Explore Novel Music Studio in Adama, 01 Gendahara and meet producer Samuel Melaku.';
+    title = `${ui.seo.studioTitle} | ${brandName}`;
+    description = ui.seo.studioDesc;
   } else if (route === 'services') {
-    title = `Services | ${brandName}`;
-    description = 'Traditional & modern production, vocal coaching, mixing, mastering, covers, remixes, mashups, nesheed, podcasts and film scoring.';
+    title = `${ui.seo.servicesTitle} | ${brandName}`;
+    description = ui.seo.servicesDesc;
   } else if (route === 'work') {
-    title = `Selected Work | ${brandName}`;
-    description = 'Listen to 30-second studio previews produced at Novel Music Studio in Adama.';
+    title = `${ui.seo.workTitle} | ${brandName}`;
+    description = ui.seo.workDesc;
   } else if (route === 'work-detail' && slug) {
     const project = content.projects.find((p) => p.slug === slug);
     if (project) {
@@ -42,11 +44,11 @@ export function updateDocumentSeo(parsed: ParsedRoute, content: SiteContent) {
       description = t(project.description, locale);
     }
   } else if (route === 'artists') {
-    title = `Artists | ${brandName}`;
-    description = 'Artists collaborating with Novel Music Studio across Afrobeat, Afaan Oromoo and Ethiopian music.';
+    title = `${ui.seo.artistsTitle} | ${brandName}`;
+    description = ui.seo.artistsDesc;
   } else if (route === 'journal') {
-    title = `Journal | ${brandName}`;
-    description = 'Studio notes, vocal preparation checklists and production insights from Samuel Melaku.';
+    title = `${ui.seo.journalTitle} | ${brandName}`;
+    description = ui.seo.journalDesc;
   } else if (route === 'journal-detail' && slug) {
     const post = content.journal.find((j) => j.slug === slug);
     if (post) {
@@ -54,13 +56,13 @@ export function updateDocumentSeo(parsed: ParsedRoute, content: SiteContent) {
       description = t(post.excerpt, locale);
     }
   } else if (route === 'contact') {
-    title = `Book a Session | ${brandName}`;
-    description = 'Enquire about recording, music production, mixing or mastering sessions at Novel Music Studio in Adama.';
+    title = `${ui.seo.contactTitle} | ${brandName}`;
+    description = ui.seo.contactDesc;
   } else if (route === 'privacy') {
-    title = `Privacy Policy | ${brandName}`;
-    description = `How ${brandName} handles session enquiry details and Web3Forms submissions.`;
+    title = `${ui.seo.privacyTitle} | ${brandName}`;
+    description = ui.seo.privacyDesc;
   } else if (route === 'not-found') {
-    title = `Page Not Found | ${brandName}`;
+    title = `${ui.seo.notFoundTitle} | ${brandName}`;
   }
 
   document.title = title;

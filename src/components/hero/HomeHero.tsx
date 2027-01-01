@@ -3,6 +3,7 @@ import { ArrowRight, Play } from 'lucide-react';
 import { Locale, SiteContent } from '../../types/content';
 import { buildPath } from '../../lib/router';
 import { t } from '../../data/demoContent';
+import { CITY_COUNTRY_LABELS, getUiCopy } from '../../data/uiCopy';
 
 const TOTAL_FRAMES = 80;
 const LAST_FRAME_INDEX = TOTAL_FRAMES - 1;
@@ -316,13 +317,14 @@ export function HomeHero({
     };
   }, [onAnimationCompleteChange]);
 
+  const ui = getUiCopy(locale);
   const firstFrameSrc = getFrameUrl(0, isMobile);
   const scrollCueOpacity = Math.max(0, 1 - Math.max(0, (scrollProgress - 0.84) / 0.12));
 
   return (
     <section
       ref={containerRef}
-      aria-label="Interactive studio showcase"
+      aria-label={ui.hero.showcaseLabel}
       className="relative w-full h-[300vh] sm:h-[360vh] lg:h-[400vh] bg-[#07080b]"
     >
       {/* Sticky full-viewport cinematic stage */}
@@ -330,7 +332,7 @@ export function HomeHero({
         {/* Instant first-frame fallback before canvas finishes decoding */}
         <img
           src={firstFrameSrc}
-          alt="Close-up of Novel Music Studio mixing console"
+          alt={ui.hero.fallbackAlt}
           decoding="async"
           fetchPriority="high"
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
@@ -374,7 +376,7 @@ export function HomeHero({
           <div className="mx-auto w-full max-w-7xl">
             <div className="max-w-2xl">
               <p className="text-xs sm:text-sm font-medium text-[#e89d3c] mb-3.5">
-                {content.brand.location.city}, {content.brand.location.country} · Music Production Studio
+                {CITY_COUNTRY_LABELS[locale]} · {ui.hero.eyebrowSuffix}
               </p>
 
               <h1 className="font-display text-[clamp(2.2rem,5vw,4.35rem)] font-bold tracking-[-0.03em] leading-[1.06] text-[#f3f1ed]">
@@ -423,7 +425,7 @@ export function HomeHero({
           className="pointer-events-none absolute bottom-6 right-5 sm:bottom-8 sm:right-8 z-30 flex flex-col items-center gap-2.5 transition-opacity duration-200"
         >
           <span className="text-[11px] font-medium tracking-[0.18em] text-[#e8e6e1] [writing-mode:vertical-rl] rotate-180 header-transparent-shadow">
-            Scroll
+            {ui.hero.scroll}
           </span>
 
           <div className="relative h-14 sm:h-16 w-[2px] overflow-hidden rounded-full bg-white/22">

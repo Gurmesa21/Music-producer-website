@@ -3,6 +3,7 @@ import { RotateCcw } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
 import { t } from '../data/demoContent';
+import { getUiCopy, translateTag } from '../data/uiCopy';
 import { MediaImage } from '../components/MediaImage';
 import { AudioPlayer } from '../components/AudioPlayer';
 
@@ -13,6 +14,7 @@ interface WorkPageProps {
 }
 
 export function WorkPage({ content, locale, onNavigate }: WorkPageProps) {
+  const ui = getUiCopy(locale).work;
   const [genreFilter, setGenreFilter] = useState<string>('All');
   const [serviceFilter, setServiceFilter] = useState<string>('All');
 
@@ -49,20 +51,17 @@ export function WorkPage({ content, locale, onNavigate }: WorkPageProps) {
     <div className="ambient-backdrop py-16 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-12">
         <header className="max-w-3xl">
-          <p className="text-xs font-medium text-[#e89d3c] mb-3">Selected Work</p>
+          <p className="text-xs font-medium text-[#e89d3c] mb-3">{ui.eyebrow}</p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-[-0.03em] text-[#f3f1ed]">
-            Productions & studio previews
+            {ui.title}
           </h1>
-          <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#a4a8b6]">
-            Filter by genre or studio role and listen to 30-second previews produced at Novel Music
-            Studio in Adama. Starting a new preview automatically pauses the previous track.
-          </p>
+          <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#a4a8b6]">{ui.intro}</p>
         </header>
 
         {/* Interactive filter bar */}
         <div className="glass-panel rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by genre">
-            <span className="text-xs text-[#9fa3b2] mr-1">Genre:</span>
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={ui.filterGenreAria}>
+            <span className="text-xs text-[#9fa3b2] mr-1">{ui.genreLabel}</span>
             {genres.map((genre) => {
               const active = genreFilter === genre;
               return (
@@ -76,7 +75,7 @@ export function WorkPage({ content, locale, onNavigate }: WorkPageProps) {
                       : 'bg-white/[0.04] text-[#c7cad4] hover:bg-white/[0.09] hover:text-white'
                   }`}
                 >
-                  {genre}
+                  {translateTag(genre, locale)}
                 </button>
               );
             })}
@@ -84,7 +83,7 @@ export function WorkPage({ content, locale, onNavigate }: WorkPageProps) {
 
           <div className="flex flex-wrap items-center gap-3">
             <label htmlFor="service-filter" className="text-xs text-[#9fa3b2]">
-              Service:
+              {ui.serviceLabel}
             </label>
             <select
               id="service-filter"
@@ -94,7 +93,7 @@ export function WorkPage({ content, locale, onNavigate }: WorkPageProps) {
             >
               {services.map((svc) => (
                 <option key={svc} value={svc} className="bg-[#0f1117]">
-                  {svc}
+                  {translateTag(svc, locale)}
                 </option>
               ))}
             </select>
@@ -109,7 +108,7 @@ export function WorkPage({ content, locale, onNavigate }: WorkPageProps) {
                 className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/[0.12] px-3 text-xs font-medium text-[#d4d6de] hover:text-white hover:border-white/[0.24] cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Reset</span>
+                <span>{ui.reset}</span>
               </button>
             )}
           </div>
@@ -117,10 +116,8 @@ export function WorkPage({ content, locale, onNavigate }: WorkPageProps) {
 
         {filtered.length === 0 ? (
           <div className="glass-panel rounded-2xl p-12 text-center">
-            <p className="font-display text-xl font-bold text-[#f3f1ed]">No matching projects</p>
-            <p className="mt-2 text-sm text-[#a4a8b6]">
-              Try resetting your filters to hear all available demo productions.
-            </p>
+            <p className="font-display text-xl font-bold text-[#f3f1ed]">{ui.emptyTitle}</p>
+            <p className="mt-2 text-sm text-[#a4a8b6]">{ui.emptyBody}</p>
             <button
               type="button"
               onClick={() => {
@@ -130,7 +127,7 @@ export function WorkPage({ content, locale, onNavigate }: WorkPageProps) {
               className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg bg-[#e89d3c] px-4 text-xs font-semibold text-[#07080b] hover:bg-[#f2af57] cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Reset filters</span>
+              <span>{ui.resetFilters}</span>
             </button>
           </div>
         ) : (
@@ -147,14 +144,15 @@ export function WorkPage({ content, locale, onNavigate }: WorkPageProps) {
                 >
                   <MediaImage
                     src={project.cover}
-                    alt={`${project.title} cover artwork`}
+                    alt={`${project.title} ${ui.coverAltSuffix}`}
                     className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                   />
                 </a>
 
                 <div className="p-6 flex flex-col flex-1">
                   <p className="text-xs text-[#9fa3b2]">
-                    {project.genre} · <span className="font-mono tabular-nums">{project.year}</span>
+                    {translateTag(project.genre, locale)} ·{' '}
+                    <span className="font-mono tabular-nums">{project.year}</span>
                   </p>
                   <h2 className="mt-2 font-display text-xl font-bold text-[#f3f1ed]">
                     <a
@@ -165,19 +163,22 @@ export function WorkPage({ content, locale, onNavigate }: WorkPageProps) {
                       {project.title}
                     </a>
                   </h2>
-                  <p className="text-sm text-[#a4a8b6] mt-0.5">{project.artist}</p>
+                  <p className="text-sm text-[#a4a8b6] mt-0.5">
+                    {translateTag(project.artist, locale)}
+                  </p>
                   <p className="text-xs text-[#7c8192] mt-2">
-                    {project.services.join(' · ')}
+                    {project.services.map((s) => translateTag(s, locale)).join(' · ')}
                   </p>
                   <p className="text-sm leading-relaxed text-[#a4a8b6] mt-3 flex-1">
                     {t(project.description, locale)}
                   </p>
 
                   <AudioPlayer
+                    locale={locale}
                     track={{
                       id: project.slug,
                       title: project.title,
-                      artist: project.artist,
+                      artist: translateTag(project.artist, locale),
                       src: project.audio,
                       cover: project.cover,
                     }}

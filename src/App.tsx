@@ -4,6 +4,7 @@ import { demoContent } from './data/demoContent';
 import { loadSiteContent } from './lib/sanity';
 import { getQueryParam, parsePathname, ParsedRoute } from './lib/router';
 import { updateDocumentSeo } from './lib/seo';
+import { getUiCopy } from './data/uiCopy';
 import { SiteContent } from './types/content';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -160,12 +161,14 @@ export default function App() {
     }
   };
 
+  const ui = getUiCopy(routeState.locale);
+
   if (routeState.route === 'cms-studio') {
     return (
       <Suspense
         fallback={
           <div className="min-h-screen bg-[#07080b] text-[#f3f1ed] flex items-center justify-center text-sm text-[#a4a8b6]">
-            Loading Sanity Studio...
+            {ui.loadingCms}
           </div>
         }
       >
@@ -181,7 +184,7 @@ export default function App() {
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-[#e89d3c] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[#07080b]"
         >
-          Skip to main content
+          {ui.skipToContent}
         </a>
 
         <Header
@@ -198,7 +201,7 @@ export default function App() {
         </main>
 
         <Footer content={content} locale={routeState.locale} onNavigate={navigate} />
-        <FloatingAudioDock />
+        <FloatingAudioDock locale={routeState.locale} />
       </div>
     </AudioProvider>
   );

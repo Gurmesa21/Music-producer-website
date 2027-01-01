@@ -3,6 +3,7 @@ import { Globe, Menu, X } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { buildPath, RouteName } from '../lib/router';
 import { t } from '../data/demoContent';
+import { getUiCopy } from '../data/uiCopy';
 
 interface HeaderProps {
   content: SiteContent;
@@ -48,6 +49,7 @@ export function Header({
     onNavigate(path);
   };
 
+  const ui = getUiCopy(locale);
   const navItems = content.navigation.filter((item) => item.key !== 'contact');
   const isHome = activeRoute === 'home';
   const showTransparent = transparent && !menuOpen;
@@ -80,7 +82,7 @@ export function Header({
 
         {/* Zone 2: Clean single-line navigation links */}
         <nav
-          aria-label="Primary navigation"
+          aria-label={ui.header.primaryNav}
           className={`hidden lg:flex items-center gap-7 text-sm font-medium ${
             showTransparent ? 'text-[#e8e6e1]' : 'text-[#a4a8b6]'
           }`}
@@ -117,7 +119,7 @@ export function Header({
               onClick={() => setLangOpen((prev) => !prev)}
               aria-expanded={langOpen}
               aria-haspopup="menu"
-              aria-label="Select language"
+              aria-label={ui.header.selectLanguage}
               className={`inline-flex h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 showTransparent
                   ? 'border-white/[0.28] bg-black/20 text-[#f3f1ed] hover:border-white/[0.5]'
@@ -170,7 +172,7 @@ export function Header({
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-panel"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={menuOpen ? ui.header.closeMenu : ui.header.openMenu}
             className={`inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-lg border text-[#f3f1ed] transition-colors cursor-pointer ${
               showTransparent
                 ? 'border-white/[0.28] bg-black/20 hover:bg-black/40'
@@ -192,7 +194,7 @@ export function Header({
           id="mobile-nav-panel"
           className="lg:hidden border-t border-white/[0.08] bg-[#07080b] px-5 py-6"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+          <nav aria-label={ui.header.mobileNav} className="flex flex-col gap-1">
             {content.navigation.map((item) => {
               const href = buildPath(locale, `/${item.key}`);
               const isActive = activeRoute === item.key;
@@ -214,7 +216,7 @@ export function Header({
           </nav>
 
           <div className="mt-5 pt-5 border-t border-white/[0.08]">
-            <p className="text-xs text-[#9fa3b2] mb-2.5 px-3">Language</p>
+            <p className="text-xs text-[#9fa3b2] mb-2.5 px-3">{ui.header.language}</p>
             <div className="grid grid-cols-3 gap-2">
               {LOCALES.map((loc) => {
                 const target = buildPath(loc.code, currentBasePath);
