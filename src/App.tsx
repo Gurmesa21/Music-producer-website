@@ -15,6 +15,7 @@ import { ServicesPage } from './pages/ServicesPage';
 import { WorkPage } from './pages/WorkPage';
 import { WorkDetailPage } from './pages/WorkDetailPage';
 import { ArtistsPage } from './pages/ArtistsPage';
+import { ArtistDetailPage } from './pages/ArtistDetailPage';
 import { JournalPage } from './pages/JournalPage';
 import { JournalDetailPage } from './pages/JournalDetailPage';
 import { ContactPage } from './pages/ContactPage';
@@ -129,6 +130,15 @@ export default function App() {
       case 'artists':
         return (
           <ArtistsPage content={content} locale={routeState.locale} onNavigate={navigate} />
+        );
+      case 'artist-detail':
+        return (
+          <ArtistDetailPage
+            content={content}
+            locale={routeState.locale}
+            slug={routeState.slug || ''}
+            onNavigate={navigate}
+          />
         );
       case 'journal':
         return (

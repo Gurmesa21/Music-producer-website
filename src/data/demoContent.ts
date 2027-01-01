@@ -295,7 +295,7 @@ export const demoContent: SiteContent = {
       title: 'Andualem Gosa ft. Hachalu Hundessa — Mashup',
       artist: 'Andualem Gosa & Hachalu Hundessa (Mashup)',
       genre: 'Afaan Oromoo Mashup',
-      year: 2026,
+      year: 2024,
       services: ['Cover Songs, Remixes & Mashups', 'Mixing & Mastering'],
       credits: 'Mashup arrangement, tempo alignment, mixing & mastering — Novel Music Studio',
       description: {
@@ -318,7 +318,7 @@ export const demoContent: SiteContent = {
       title: 'Hager Alegn (Studio Cover)',
       artist: 'Novel Music Studio Session',
       genre: 'Ethiopian Cover / Vocal',
-      year: 2026,
+      year: 2024,
       services: ['Cover Songs, Remixes & Mashups', 'Vocal & Instrument Recording'],
       credits: 'Backing arrangement, vocal coaching, recording, mix & master — Samuel Melaku',
       description: {

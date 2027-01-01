@@ -68,55 +68,57 @@ export function ArtistsPage({ content, locale, onNavigate }: ArtistsPageProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {filtered.map((artist) => {
-            const linkedProject = content.projects.find((p) =>
-              artist.releaseSlugs.includes(p.slug),
-            );
+            const detailPath = buildPath(locale, `/artists/${artist.slug}`);
+            const ctaLabel = ui.viewDetails;
+
             return (
               <article
                 key={artist.slug}
-                className="glass-panel rounded-2xl overflow-hidden flex flex-col"
+                className="glass-panel-interactive rounded-2xl overflow-hidden flex flex-col"
               >
-                <div
-                  className={`aspect-square overflow-hidden ${
+                <a
+                  href={detailPath}
+                  onClick={(e) => handleLink(e, detailPath)}
+                  className={`block aspect-square overflow-hidden ${
                     artist.portrait === ASSETS.logo ? 'bg-[#05080f] p-5' : 'bg-[#0d1017]'
                   }`}
                 >
                   <MediaImage
                     src={artist.portrait}
                     alt={`${artist.name} ${ui.portraitSuffix}`}
-                    className={`w-full h-full ${
+                    className={`w-full h-full transition-transform duration-300 hover:scale-[1.03] ${
                       artist.portrait === ASSETS.logo ? 'object-contain' : 'object-cover'
                     }`}
                   />
-                </div>
+                </a>
                 <div className="p-6 flex flex-col flex-1">
                   <p className="text-xs text-[#9fa3b2]">
                     {artist.genres.map((g) => translateTag(g, locale)).join(' · ')}
                   </p>
                   <h2 className="mt-2 font-display text-2xl font-bold text-[#f3f1ed]">
-                    {artist.name}
+                    <a
+                      href={detailPath}
+                      onClick={(e) => handleLink(e, detailPath)}
+                      className="hover:text-[#e89d3c] transition-colors"
+                    >
+                      {artist.name}
+                    </a>
                   </h2>
                   <p className="text-xs text-[#e89d3c] mt-0.5">{t(artist.role, locale)}</p>
                   <p className="mt-3 text-sm leading-relaxed text-[#a4a8b6] flex-1">
                     {t(artist.bio, locale)}
                   </p>
 
-                  {linkedProject && (
-                    <div className="mt-5 pt-4 border-t border-white/[0.08]">
-                      <a
-                        href={buildPath(locale, `/work/${linkedProject.slug}`)}
-                        onClick={(e) =>
-                          handleLink(e, buildPath(locale, `/work/${linkedProject.slug}`))
-                        }
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#f3f1ed] hover:text-[#e89d3c] transition-colors"
-                      >
-                        <span>
-                          {ui.hearPrefix} {linkedProject.title}
-                        </span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </a>
-                    </div>
-                  )}
+                  <div className="mt-5 pt-4 border-t border-white/[0.08]">
+                    <a
+                      href={detailPath}
+                      onClick={(e) => handleLink(e, detailPath)}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#f3f1ed] hover:text-[#e89d3c] transition-colors"
+                    >
+                      <span>{ctaLabel}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </article>
             );

@@ -46,6 +46,12 @@ export function updateDocumentSeo(parsed: ParsedRoute, content: SiteContent) {
   } else if (route === 'artists') {
     title = `${ui.seo.artistsTitle} | ${brandName}`;
     description = ui.seo.artistsDesc;
+  } else if (route === 'artist-detail' && slug) {
+    const artist = content.artists.find((a) => a.slug === slug);
+    if (artist) {
+      title = `${artist.name} | ${brandName}`;
+      description = t(artist.bio, locale);
+    }
   } else if (route === 'journal') {
     title = `${ui.seo.journalTitle} | ${brandName}`;
     description = ui.seo.journalDesc;

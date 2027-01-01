@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { RotateCcw } from 'lucide-react';
+import { ArrowRight, RotateCcw } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
 import { t } from '../data/demoContent';
@@ -184,6 +184,17 @@ export function WorkPage({ content, locale, onNavigate }: WorkPageProps) {
                     }}
                     durationHint={project.durationHint}
                   />
+
+                  <div className="mt-5 pt-4 border-t border-white/[0.08]">
+                    <a
+                      href={buildPath(locale, `/work/${project.slug}`)}
+                      onClick={(e) => handleLink(e, buildPath(locale, `/work/${project.slug}`))}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-[#f3f1ed] hover:text-[#e89d3c] transition-colors"
+                    >
+                      <span>{ui.viewDetails}</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}

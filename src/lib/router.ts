@@ -8,6 +8,7 @@ export type RouteName =
   | 'work'
   | 'work-detail'
   | 'artists'
+  | 'artist-detail'
   | 'journal'
   | 'journal-detail'
   | 'contact'
@@ -74,6 +75,12 @@ export function parsePathname(
   }
   if (rest === '/artists') {
     return { locale, route: 'artists', basePath: '/artists', search, hash };
+  }
+  if (rest.startsWith('/artists/')) {
+    const slug = rest.slice('/artists/'.length);
+    if (slug && !slug.includes('/')) {
+      return { locale, route: 'artist-detail', slug, basePath: rest, search, hash };
+    }
   }
   if (rest === '/journal') {
     return { locale, route: 'journal', basePath: '/journal', search, hash };
