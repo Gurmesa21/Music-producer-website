@@ -16,7 +16,7 @@ export function NotFoundPage({ locale, onNavigate }: NotFoundPageProps) {
   };
 
   return (
-    <div className="ambient-backdrop py-28">
+    <div className="ambient-backdrop pt-14 sm:pt-16 pb-20">
       <div className="mx-auto max-w-xl px-5 text-center space-y-6">
         <p className="font-mono text-sm text-[#e89d3c] tabular-nums">404</p>
         <h1 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#f3f1ed]">

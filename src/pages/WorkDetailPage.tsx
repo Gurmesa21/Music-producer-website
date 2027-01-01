@@ -24,7 +24,7 @@ export function WorkDetailPage({ content, locale, slug, onNavigate }: WorkDetail
 
   if (!project) {
     return (
-      <div className="mx-auto max-w-3xl px-5 sm:px-8 py-24 text-center">
+      <div className="mx-auto max-w-3xl px-5 sm:px-8 pt-12 pb-20 text-center">
         <h1 className="font-display text-3xl font-bold text-[#f3f1ed]">{ui.notFoundTitle}</h1>
         <p className="mt-3 text-sm text-[#a4a8b6]">{ui.notFoundBody}</p>
         <a
@@ -42,7 +42,7 @@ export function WorkDetailPage({ content, locale, slug, onNavigate }: WorkDetail
   const related = content.projects.filter((p) => p.slug !== project.slug);
 
   return (
-    <div className="ambient-backdrop py-14 lg:py-22">
+    <div className="ambient-backdrop pt-8 sm:pt-10 lg:pt-11 pb-16 lg:pb-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-14">
         <a
           href={buildPath(locale, '/work')}

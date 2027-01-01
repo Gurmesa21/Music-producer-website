@@ -57,6 +57,17 @@ export function getWhatsAppUrl(message?: string): string | null {
   return `https://wa.me/${envConfig.whatsappNumber}${text}`;
 }
 
+export function getGmailComposeUrl(email: string, subject?: string, body?: string): string {
+  const params = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: email,
+  });
+  if (subject) params.set('su', subject);
+  if (body) params.set('body', body);
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
 export function isValidExternalUrl(url: string): boolean {
   if (!url) return false;
   try {

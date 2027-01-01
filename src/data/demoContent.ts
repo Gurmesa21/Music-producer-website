@@ -8,10 +8,19 @@ export const ASSETS = {
   studioControlAngle: '/assets/novel/studio-facility-3.webp',
   studioLounge: '/assets/novel/studio-facility-lounge.webp',
   studioVocalBooth: '/assets/novel/studio-facility-vocal-booth.webp',
+  studioProductionDesk: '/assets/novel/studio-facility-production-desk.webp',
+  studioMixingSetup: '/assets/novel/studio-facility-mixing-setup.webp',
+  studioRemote: '/assets/novel/studio-facility-remote.webp',
   producerPortrait: '/assets/novel/producer-samuel-melaku.webp',
   audioMashup: '/assets/novel/track-1-mashup-preview.mp3',
   audioHagerAlegn: '/assets/novel/track-2-hager-alegn-preview.mp3',
   audioAfrobeat: '/assets/novel/track-3-henok-rex-preview.mp3',
+  service1Production: '/assets/novel/service-1-production.webp',
+  service2Arrangement: '/assets/novel/service-2-arrangement.webp',
+  service3MixingMastering: '/assets/novel/service-3-mixing-mastering.webp',
+  service4CoversRemixes: '/assets/novel/service-4-covers-remixes.webp',
+  service5Recording: '/assets/novel/service-5-recording.webp',
+  service6AudioPost: '/assets/novel/service-6-audio-post.webp',
 } as const;
 
 export function t(value: LocalizedText | string | undefined, locale: Locale): string {
@@ -113,7 +122,7 @@ export const demoContent: SiteContent = {
           om: 'Guyyaa xumuraa dursee beekamuun dhiyeessii yeroo isaa eeggate',
         },
       ],
-      image: ASSETS.controlRoom,
+      image: ASSETS.service1Production,
       featured: true,
     },
     {
@@ -145,7 +154,7 @@ export const demoContent: SiteContent = {
           om: 'Qajeelfama shaakalaa osoo waraabbiin hin jalqabin',
         },
       ],
-      image: ASSETS.studioDeskVertical,
+      image: ASSETS.service2Arrangement,
       featured: true,
     },
     {
@@ -177,7 +186,7 @@ export const demoContent: SiteContent = {
           om: 'Gaaffiidhaan instrumental fi version waltajjii',
         },
       ],
-      image: ASSETS.studioControlAngle,
+      image: ASSETS.service3MixingMastering,
       featured: true,
     },
     {
@@ -209,7 +218,7 @@ export const demoContent: SiteContent = {
           om: 'Sagalee mix fi master taasifame kan gadhiisuuf qophaa’e',
         },
       ],
-      image: ASSETS.controlRoom,
+      image: ASSETS.service4CoversRemixes,
       featured: true,
     },
     {
@@ -241,7 +250,7 @@ export const demoContent: SiteContent = {
           om: 'Faayiloota makiingiif qindaa’an',
         },
       ],
-      image: ASSETS.studioDeskVertical,
+      image: ASSETS.service5Recording,
       featured: false,
     },
     {
@@ -273,7 +282,7 @@ export const demoContent: SiteContent = {
           om: 'Sagalee fiilmii fi seenaaf qophaa’e guutuu',
         },
       ],
-      image: ASSETS.studioControlAngle,
+      image: ASSETS.service6AudioPost,
       featured: false,
     },
   ],
@@ -359,7 +368,7 @@ export const demoContent: SiteContent = {
         om: 'Artistoota Afrobeat',
       },
       genres: ['Afrobeat', 'Contemporary Pop'],
-      portrait: ASSETS.studioControlAngle,
+      portrait: ASSETS.logo,
       bio: {
         en: 'Featured collaborators on Novel Music Studio’s energetic Afrobeat release. Replace with official artist portrait and biography when supplied.',
         am: 'ከኖቬል Music Studio ጋር በAfrobeat ፕሮጀክት ላይ የሰሩ አርቲስቶች። እውነተኛ ፎቶና ታሪክ ሲመጣ ይቀየራል።',
@@ -377,7 +386,7 @@ export const demoContent: SiteContent = {
         om: 'Weellistaa Afrobeat',
       },
       genres: ['Afrobeat'],
-      portrait: ASSETS.studioDeskVertical,
+      portrait: ASSETS.logo,
       bio: {
         en: 'Collaborated closely with Samuel Melaku at Novel Music Studio on Afrobeat recording and production.',
         am: 'ከሳሙኤል መላኩ ጋር በኖቬል Music Studio የAfrobeat ሥራውን የሰራ አርቲስት።',
@@ -395,7 +404,7 @@ export const demoContent: SiteContent = {
         om: 'Weellistaa Afaan Oromoo',
       },
       genres: ['Afaan Oromoo', 'Modern Fusion'],
-      portrait: ASSETS.controlRoom,
+      portrait: ASSETS.logo,
       bio: {
         en: 'Partnered remotely from Addis Ababa with Novel Music Studio to produce a modern Afaan Oromoo single now progressing to music video.',
         am: 'ከአዲስ አበባ በርቀት ከኖቬል Music Studio ጋር በመስራት ዘመናዊ የኦሮምኛ ዘፈኑን አጠናቆ ወደ ቪዲዮ ሥራ የተሸጋገረ አርቲስት።',
@@ -408,7 +417,7 @@ export const demoContent: SiteContent = {
   testimonials: [
     {
       id: 'johnny',
-      name: 'Johnny (ጆኒ)',
+      name: 'Johnny',
       role: 'Afrobeat Artist',
       quote: {
         en: 'Working with Samuel on my Afrobeat project has been a great experience — welcoming energy, clear direction, and real studio focus from start to finish.',

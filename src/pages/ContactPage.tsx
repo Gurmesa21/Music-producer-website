@@ -1,6 +1,6 @@
 import { Clock, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
-import { getWhatsAppUrl } from '../lib/env';
+import { getGmailComposeUrl, getWhatsAppUrl } from '../lib/env';
 import { ContactForm } from '../components/ContactForm';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SocialIcons } from '../components/SocialIcons';
@@ -27,7 +27,7 @@ export function ContactPage({
   );
 
   return (
-    <div className="ambient-backdrop py-16 lg:py-24">
+    <div className="ambient-backdrop pt-8 sm:pt-10 lg:pt-11 pb-16 lg:pb-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-8">
@@ -45,8 +45,13 @@ export function ContactPage({
                 <div>
                   <p className="text-xs text-[#7c8192]">{ui.email}</p>
                   <a
-                    href={`mailto:${content.brand.contact.email}`}
-                    className="text-[#f3f1ed] hover:text-[#e89d3c] transition-colors"
+                    href={getGmailComposeUrl(
+                      content.brand.contact.email,
+                      `Studio Enquiry — ${content.brand.name}`,
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block text-[#f3f1ed] underline decoration-white/25 underline-offset-4 hover:text-[#e89d3c] hover:decoration-[#e89d3c] transition-colors break-all"
                   >
                     {content.brand.contact.email}
                   </a>

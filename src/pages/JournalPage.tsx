@@ -42,7 +42,7 @@ export function JournalPage({ content, locale, onNavigate }: JournalPageProps) {
   };
 
   return (
-    <div className="ambient-backdrop py-16 lg:py-24">
+    <div className="ambient-backdrop pt-8 sm:pt-10 lg:pt-11 pb-16 lg:pb-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-12">
         <header className="max-w-3xl">
           <p className="text-xs font-medium text-[#e89d3c] mb-3">{ui.eyebrow}</p>

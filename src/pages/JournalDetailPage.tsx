@@ -30,7 +30,7 @@ export function JournalDetailPage({
 
   if (!post) {
     return (
-      <div className="mx-auto max-w-3xl px-5 sm:px-8 py-24 text-center">
+      <div className="mx-auto max-w-3xl px-5 sm:px-8 pt-12 pb-20 text-center">
         <h1 className="font-display text-3xl font-bold text-[#f3f1ed]">{ui.notFoundTitle}</h1>
         <a
           href={buildPath(locale, '/journal')}
@@ -55,7 +55,7 @@ export function JournalDetailPage({
   };
 
   return (
-    <article className="ambient-backdrop py-14 lg:py-22">
+    <article className="ambient-backdrop pt-8 sm:pt-10 lg:pt-11 pb-16 lg:pb-20">
       <div className="mx-auto max-w-3xl px-5 sm:px-8 space-y-8">
         <div className="flex items-center justify-between gap-4">
           <a

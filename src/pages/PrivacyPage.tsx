@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
 import { getUiCopy } from '../data/uiCopy';
+import { getGmailComposeUrl } from '../lib/env';
 
 interface PrivacyPageProps {
   content: SiteContent;
@@ -13,7 +14,7 @@ export function PrivacyPage({ content, locale, onNavigate }: PrivacyPageProps) {
   const ui = getUiCopy(locale).privacy;
 
   return (
-    <div className="ambient-backdrop py-16 lg:py-24">
+    <div className="ambient-backdrop pt-8 sm:pt-10 lg:pt-11 pb-16 lg:pb-20">
       <div className="mx-auto max-w-3xl px-5 sm:px-8 space-y-8">
         <a
           href={buildPath(locale, '/')}
@@ -48,8 +49,13 @@ export function PrivacyPage({ content, locale, onNavigate }: PrivacyPageProps) {
             <p className="text-[#a4a8b6]">
               {ui.contactPrefix}{' '}
               <a
-                href={`mailto:${content.brand.contact.email}`}
-                className="text-[#f3f1ed] underline underline-offset-2 hover:text-[#e89d3c]"
+                href={getGmailComposeUrl(
+                  content.brand.contact.email,
+                  `Privacy Enquiry — ${content.brand.name}`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#f3f1ed] underline underline-offset-2 hover:text-[#e89d3c] break-all"
               >
                 {content.brand.contact.email}
               </a>

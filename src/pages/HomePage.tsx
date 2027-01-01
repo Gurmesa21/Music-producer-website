@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
-import { t } from '../data/demoContent';
+import { ASSETS, t } from '../data/demoContent';
 import { getUiCopy, translateTag } from '../data/uiCopy';
 import { useAudio } from '../context/AudioContext';
 import { HomeHero } from '../components/hero/HomeHero';
@@ -283,11 +283,17 @@ export function HomePage({
                 key={artist.slug}
                 className="glass-panel rounded-2xl overflow-hidden flex flex-col"
               >
-                <div className="aspect-square overflow-hidden bg-[#0d1017]">
+                <div
+                  className={`aspect-square overflow-hidden ${
+                    artist.portrait === ASSETS.logo ? 'bg-[#05080f] p-5' : 'bg-[#0d1017]'
+                  }`}
+                >
                   <MediaImage
                     src={artist.portrait}
                     alt={`${artist.name}`}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${
+                      artist.portrait === ASSETS.logo ? 'object-contain' : 'object-cover'
+                    }`}
                   />
                 </div>
                 <div className="p-6">

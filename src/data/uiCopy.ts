@@ -154,6 +154,11 @@ export const UI_COPY = {
       workingHours: 'Working hours',
       planSession: 'Plan your session',
       facilityTitle: 'Inside the facility',
+      facilitySubtitle: 'Five purpose-built spaces designed for clarity, comfort and focused creative flow. Select any room to view full size.',
+      inspectRoom: 'View room photo',
+      closeLightbox: 'Close viewer',
+      prevRoom: 'Previous room',
+      nextRoom: 'Next room',
       facilities: [
         {
           num: '01.',
@@ -446,6 +451,11 @@ export const UI_COPY = {
       workingHours: 'የስራ ሰዓት',
       planSession: 'ቀጠሮዎን ያቅዱ',
       facilityTitle: 'በስቱዲዮው ውስጥ',
+      facilitySubtitle: 'ለጥራት፣ ምቾት እና ትኩረት ያለው የፈጠራ ሥራ የተዘጋጁ አምስት ክፍሎች። ሙሉ ምስሉን ለማየት ማንኛውንም ክፍል ይጫኑ።',
+      inspectRoom: 'ምስሉን በትልቁ ይመልከቱ',
+      closeLightbox: 'ዝጋ',
+      prevRoom: 'ቀዳሚ ክፍል',
+      nextRoom: 'ቀጣይ ክፍል',
       facilities: [
         {
           num: '01.',
@@ -738,6 +748,11 @@ export const UI_COPY = {
       workingHours: 'Sa’aatii hojii',
       planSession: 'Yeroo keessan karoorsaa',
       facilityTitle: 'Keessoo istuudiyoo',
+      facilitySubtitle: 'Kutaawwan shan kan qulqullina, mijataa fi xiyyeeffannoo kalaqaaf qophaa’an. Suuraa guutuu ilaaluuf kutaa kamiyyuu cuqaasaa.',
+      inspectRoom: 'Suuraa kutaa ilaali',
+      closeLightbox: 'Cufi',
+      prevRoom: 'Kutaa duraa',
+      nextRoom: 'Kutaa itti aanu',
       facilities: [
         {
           num: '01.',

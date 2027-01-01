@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
-import { t } from '../data/demoContent';
+import { ASSETS, t } from '../data/demoContent';
 import { getUiCopy, translateTag } from '../data/uiCopy';
 import { MediaImage } from '../components/MediaImage';
 
@@ -36,7 +36,7 @@ export function ArtistsPage({ content, locale, onNavigate }: ArtistsPageProps) {
   };
 
   return (
-    <div className="ambient-backdrop py-16 lg:py-24">
+    <div className="ambient-backdrop pt-8 sm:pt-10 lg:pt-11 pb-16 lg:pb-20">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-12">
         <header className="max-w-3xl">
           <p className="text-xs font-medium text-[#e89d3c] mb-3">{ui.eyebrow}</p>
@@ -76,11 +76,17 @@ export function ArtistsPage({ content, locale, onNavigate }: ArtistsPageProps) {
                 key={artist.slug}
                 className="glass-panel rounded-2xl overflow-hidden flex flex-col"
               >
-                <div className="aspect-square overflow-hidden bg-[#0d1017]">
+                <div
+                  className={`aspect-square overflow-hidden ${
+                    artist.portrait === ASSETS.logo ? 'bg-[#05080f] p-5' : 'bg-[#0d1017]'
+                  }`}
+                >
                   <MediaImage
                     src={artist.portrait}
                     alt={`${artist.name} ${ui.portraitSuffix}`}
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full ${
+                      artist.portrait === ASSETS.logo ? 'object-contain' : 'object-cover'
+                    }`}
                   />
                 </div>
                 <div className="p-6 flex flex-col flex-1">

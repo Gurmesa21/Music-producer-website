@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AlertCircle, CheckCircle2, Copy, Info, Mail, Send } from 'lucide-react';
 import { Locale, SiteContent } from '../types/content';
 import { buildPath } from '../lib/router';
-import { envConfig, isWeb3FormsConfigured } from '../lib/env';
+import { envConfig, getGmailComposeUrl, isWeb3FormsConfigured } from '../lib/env';
 import { t } from '../data/demoContent';
 import { getUiCopy } from '../data/uiCopy';
 
@@ -96,27 +96,23 @@ export function ContactForm({
     return Object.keys(next).length === 0;
   };
 
-  const buildMailtoHref = () => {
-    const subject = encodeURIComponent(
-      `Session Enquiry: ${selectedServiceTitle} — ${form.projectName || form.name}`,
-    );
-    const body = encodeURIComponent(
-      [
-        `Name: ${form.name}`,
-        `Email: ${form.email}`,
-        form.phone ? `Phone/WhatsApp: ${form.phone}` : '',
-        `Artist/Project: ${form.projectName}`,
-        `Service: ${selectedServiceTitle}`,
-        form.genre ? `Genre: ${form.genre}` : '',
-        form.preferredDate ? `Preferred date: ${form.preferredDate}` : '',
-        form.budget ? `Budget: ${form.budget}` : '',
-        '',
-        form.message,
-      ]
-        .filter(Boolean)
-        .join('\n'),
-    );
-    return `mailto:${content.brand.contact.email}?subject=${subject}&body=${body}`;
+  const buildGmailHref = () => {
+    const subject = `Session Enquiry: ${selectedServiceTitle} — ${form.projectName || form.name}`;
+    const body = [
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      form.phone ? `Phone/WhatsApp: ${form.phone}` : '',
+      `Artist/Project: ${form.projectName}`,
+      `Service: ${selectedServiceTitle}`,
+      form.genre ? `Genre: ${form.genre}` : '',
+      form.preferredDate ? `Preferred date: ${form.preferredDate}` : '',
+      form.budget ? `Budget: ${form.budget}` : '',
+      '',
+      form.message,
+    ]
+      .filter(Boolean)
+      .join('\n');
+    return getGmailComposeUrl(content.brand.contact.email, subject, body);
   };
 
   const copySummary = async () => {
@@ -431,7 +427,9 @@ export function ContactForm({
               <p className="text-xs leading-relaxed text-[#d4d6de]">{copy.unconfiguredBody}</p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <a
-                  href={buildMailtoHref()}
+                  href={buildGmailHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#e89d3c] px-3.5 text-xs font-semibold text-[#07080b] hover:bg-[#f2af57] transition-colors"
                 >
                   <Mail className="w-3.5 h-3.5" aria-hidden="true" />
@@ -482,7 +480,9 @@ export function ContactForm({
               <p className="font-medium">{copy.errorTitle}</p>
               <p className="text-xs text-[#d4d6de]">{serverError}</p>
               <a
-                href={buildMailtoHref()}
+                href={buildGmailHref()}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/[0.18] px-3.5 text-xs font-medium text-[#f3f1ed] hover:bg-white/[0.08]"
               >
                 <Mail className="w-3.5 h-3.5" aria-hidden="true" />
